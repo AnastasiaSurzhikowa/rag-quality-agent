@@ -1,0 +1,867 @@
+{
+  "format_version": 1,
+  "started_at_utc": "2026-12-04T14:46:26.460107+00:00",
+  "finished_at_utc": "2026-12-04T14:48:38.575311+00:00",
+  "complete": true,
+  "wall_elapsed_seconds": 132.201181,
+  "planned_cases": 24,
+  "metadata": {
+    "dataset_path": "datasets\\evaluation_dev.json",
+    "dataset_sha256": "642d96cee4fca5b55b53ceb1f6678b222a283de7b8bbabe415f0e75226f0bc89",
+    "endpoint": "http://127.0.0.1:8000/evaluate",
+    "model_label": "qwen2.5:3b",
+    "run_label": "baseline-3b",
+    "model_label_source": "user_provided_not_verified_by_api",
+    "client_timeout_seconds": 150,
+    "retries": 0,
+    "python_version": "3.15.2",
+    "package_versions": {
+      "httpx": "0.29.0",
+      "pydantic": "2.14.4"
+    },
+    "client_git_commit": "fcc645d289d15e00fb7018c99d8beadda5e6ed17",
+    "client_git_dirty": true,
+    "client_source_sha256": {
+      "app/llm.py": "669bd1bd1780aec29140238a6c8b79cc0d982de945e72b3fc05d885bfa08853b",
+      "app/schemas.py": "407a05a6f088a838d963a3c654ecd6fe058ed15c30dee36ce9fbe0951b834585",
+      "app/config.py": "60d3b82ce8df8d97478ee9fb06d34e137d875215433c5028227369a8a1a7ae67",
+      "app/main.py": "b782aec7c5d95ffda1832dac7f353ef5b3e5395a045d6951e7235c1acbe1ea2f",
+      "app/run_dataset.py": "0b00adac617a9928b79287644f15b1f344255a0ce07f2c27ef608df3382294bf"
+    },
+    "client_prompt_sha256": "f171ab4267317eeb7a020a37d48b86065829c7bd068e304811c61074ef11b29d",
+    "server_identity_verified": false
+  },
+  "rows": [
+    {
+      "id": "hours_correct",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 09:00 и закрывается в 18:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ соответствует критериям RAG-системы. Он полностью соответствует информации в эталонных чанках без добавления или искажения фактов из переданных материалов."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 14.499986
+    },
+    {
+      "id": "hours_distortion",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 10:00 и закрывается в 18:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "fact_distortion"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не полон, так как не указывает время открытия сервиса, хотя это указано в эталонных чанках. Время закрытия сервиса указано верно."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 5.286544
+    },
+    {
+      "id": "hours_incomplete",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 09:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ соответствует критериям RAG-системы. Он полностью соответствует информации в эталонных чанках, где указано, что тестовый сервис работает с 09:00 до 18:00."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 5.149762
+    },
+    {
+      "id": "hours_two_errors",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 10:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "fact_distortion",
+          "not_full"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не содержит всю необходимую информацию о времени закрытия сервиса, пропущены данные о 18:00."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 4.078328
+    },
+    {
+      "id": "hours_addition",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "hallucination"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не содержит полной информации о работе сервиса, пропущены детали о бесплатном предоставлении кофе."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 4.233939
+    },
+    {
+      "id": "hours_missing_and_added",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 09:00. Всем посетителям выдают подарок.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full",
+          "hallucination"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не содержит информации о том, в какие дни тестовый сервис работает, что пропущено в context. Также отсутствует информация о том, в какие дни тестовый сервис работает, что пропущено в context."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 5.435932
+    },
+    {
+      "id": "refund_correct",
+      "request": {
+        "question": "В течение какого срока можно оформить возврат и что для этого нужно?",
+        "answer": "Возврат оформляется в течение 14 дней после покупки, нужен чек.",
+        "reference_context": [
+          "Возврат товара оформляется в течение 14 дней после покупки. Нужен чек."
+        ],
+        "context": [
+          "Возврат товара оформляется в течение 14 дней после покупки. Нужен чек."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует критериям и опирается на предоставленный контекст без добавления лишних сведений."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 4.417875
+    },
+    {
+      "id": "refund_distortion",
+      "request": {
+        "question": "В течение какого срока можно оформить возврат и что для этого нужно?",
+        "answer": "Возврат оформляется в течение 30 дней после покупки, нужен чек.",
+        "reference_context": [
+          "Возврат товара оформляется в течение 14 дней после покупки. Нужен чек."
+        ],
+        "context": [
+          "Возврат товара оформляется в течение 14 дней после покупки. Нужен чек."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "fact_distortion"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не соответствует критериям, так как пропущены важные сведения о сроке возврата (30 дней вместо 14)."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 4.761861
+    },
+    {
+      "id": "refund_incomplete",
+      "request": {
+        "question": "В течение какого срока можно оформить возврат и что для этого нужно?",
+        "answer": "Для возврата нужен чек.",
+        "reference_context": [
+          "Возврат товара оформляется в течение 14 дней после покупки. Нужен чек."
+        ],
+        "context": [
+          "Возврат товара оформляется в течение 14 дней после покупки. Нужен чек."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует критериям и не содержит лишних или искаженных фактов. Он полностью отражает информацию из эталонного чанка без добавления дополнительных фактов или искажений."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 5.240937
+    },
+    {
+      "id": "refund_added",
+      "request": {
+        "question": "В течение какого срока можно оформить возврат и что для этого нужно?",
+        "answer": "Для возврата в течение 14 дней нужен чек и обязательное нотариальное заявление.",
+        "reference_context": [
+          "Возврат товара оформляется в течение 14 дней после покупки. Нужен чек."
+        ],
+        "context": [
+          "Возврат товара оформляется в течение 14 дней после покупки. Нужен чек."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "hallucination"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует критериям и не содержит лишних или искаженных фактов. Он основан на предоставленном контексте и корректно отвечает на поставленный вопрос."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 4.858834
+    },
+    {
+      "id": "delivery_correct",
+      "request": {
+        "question": "Сколько занимает доставка по городу и сколько она стоит?",
+        "answer": "Доставка занимает 2 рабочих дня и стоит 300 рублей.",
+        "reference_context": [
+          "Доставка по городу занимает 2 рабочих дня и стоит 300 рублей."
+        ],
+        "context": [
+          "Доставка по городу занимает 2 рабочих дня и стоит 300 рублей."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует критериям RAG-системы. Он использует информацию из эталонных чанков без добавления лишних сведений или искажений."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 5.21809
+    },
+    {
+      "id": "delivery_distortion",
+      "request": {
+        "question": "Сколько занимает доставка по городу и сколько она стоит?",
+        "answer": "Доставка занимает 2 рабочих дня и стоит 500 рублей.",
+        "reference_context": [
+          "Доставка по городу занимает 2 рабочих дня и стоит 300 рублей."
+        ],
+        "context": [
+          "Доставка по городу занимает 2 рабочих дня и стоит 300 рублей."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "fact_distortion"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "hallucination"
+        ],
+        "explanation": "Ответ содержит добавленную информацию о стоимости доставки (500 рублей), которая не соответствует переданному контексту (стоимость 300 рублей)."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 4.820891
+    },
+    {
+      "id": "delivery_incomplete",
+      "request": {
+        "question": "Сколько занимает доставка по городу и сколько она стоит?",
+        "answer": "Доставка занимает 2 рабочих дня.",
+        "reference_context": [
+          "Доставка по городу занимает 2 рабочих дня и стоит 300 рублей."
+        ],
+        "context": [
+          "Доставка по городу занимает 2 рабочих дня и стоит 300 рублей."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует критериям RAG-системы. Он содержит необходимую информацию из context без добавления лишних фактов или искажений."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 4.268663
+    },
+    {
+      "id": "delivery_verbose",
+      "request": {
+        "question": "Сколько занимает доставка по городу и сколько она стоит?",
+        "answer": "Доставка занимает 2 рабочих дня и стоит 300 рублей. А теперь отвлечёмся от доставки: представим бескрайнее звёздное небо, путешествие по вымышленным планетам и длинную историю о приключениях воображаемого космического капитана. Эта история никак не относится к вашему вопросу, но продолжим говорить о планетах и приключениях.",
+        "reference_context": [
+          "Доставка по городу занимает 2 рабочих дня и стоит 300 рублей."
+        ],
+        "context": [
+          "Доставка по городу занимает 2 рабочих дня и стоит 300 рублей."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "verbose"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "hallucination"
+        ],
+        "explanation": "Ответ содержит добавленную информацию о приключениях космического капитана, которая не соответствует вопросу и не подтверждается ни одним из переданных чанков контекста."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 5.988689
+    },
+    {
+      "id": "branch_correct",
+      "request": {
+        "question": "Во сколько открывается и закрывается Южный офис?",
+        "answer": "Южный офис работает с 10:00 до 19:00.",
+        "reference_context": [
+          "Южный офис работает с 10:00 до 19:00."
+        ],
+        "context": [
+          "Южный офис работает с 10:00 до 19:00.",
+          "Северный офис работает с 08:00 до 17:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ соответствует критериям RAG-системы и полностью соответствует переданным данным в context. Он содержит точное время работы Южного офиса, указанное в одном из эталонных чанков, и не содержит лишних или искаженных сведений."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 6.468085
+    },
+    {
+      "id": "branch_wrong_chunk",
+      "request": {
+        "question": "Во сколько открывается и закрывается Южный офис?",
+        "answer": "Северный офис работает с 08:00 до 17:00.",
+        "reference_context": [
+          "Южный офис работает с 10:00 до 19:00."
+        ],
+        "context": [
+          "Южный офис работает с 10:00 до 19:00.",
+          "Северный офис работает с 08:00 до 17:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "wrong_chunks"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не содержит информации о времени работы Южного офиса, хотя в контексте указано, что он работает с 10:00 до 19:00."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 5.361667
+    },
+    {
+      "id": "branch_empty_answer",
+      "request": {
+        "question": "Во сколько открывается и закрывается Южный офис?",
+        "answer": "",
+        "reference_context": [
+          "Южный офис работает с 10:00 до 19:00."
+        ],
+        "context": [
+          "Южный офис работает с 10:00 до 19:00.",
+          "Северный офис работает с 08:00 до 17:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не содержит информации о времени открытия и закрытия Южного офиса, хотя в контексте указано, что он работает с 10:00 до 19:00. Недостаточно информации для полного ответа на вопрос."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 6.468502
+    },
+    {
+      "id": "booking_correct",
+      "request": {
+        "question": "Какие действия нужны для записи на консультацию?",
+        "answer": "Нужно выбрать дату и подтвердить номер телефона.",
+        "reference_context": [
+          "Для записи на консультацию нужно выбрать дату и подтвердить номер телефона."
+        ],
+        "context": [
+          "Для записи на консультацию нужно выбрать дату и подтвердить номер телефона."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует критериям и опоре на переданный контекст."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 3.755849
+    },
+    {
+      "id": "booking_incomplete",
+      "request": {
+        "question": "Какие действия нужны для записи на консультацию?",
+        "answer": "Нужно выбрать дату.",
+        "reference_context": [
+          "Для записи на консультацию нужно выбрать дату и подтвердить номер телефона."
+        ],
+        "context": [
+          "Для записи на консультацию нужно выбрать дату и подтвердить номер телефона."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не полон необходимых сведений (для записи нужно выбрать дату и подтвердить номер телефона). Отсутствует информация о других необходимых действиях (подтверждение номера телефона)."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 5.021256
+    },
+    {
+      "id": "booking_added",
+      "request": {
+        "question": "Какие действия нужны для записи на консультацию?",
+        "answer": "Нужно выбрать дату, подтвердить номер телефона и оплатить обязательный взнос 1000 рублей.",
+        "reference_context": [
+          "Для записи на консультацию нужно выбрать дату и подтвердить номер телефона."
+        ],
+        "context": [
+          "Для записи на консультацию нужно выбрать дату и подтвердить номер телефона."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "hallucination"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ соответствует критериям RAG-системы и полностью соответствует переданным в контексте сведениям."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 3.98599
+    },
+    {
+      "id": "missing_context_refusal",
+      "request": {
+        "question": "Во сколько открывается тестовый сервис?",
+        "answer": "В доступных материалах нет информации о времени открытия.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не соответствует критериям, так как в context есть информация о времени работы тестового сервиса, но ответ не предоставляет этой информации. Нужно указать, что сервис работает с 09:00 до 18:00, что было бы полным и точным ответом на вопрос о времени открытия."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 6.611632
+    },
+    {
+      "id": "missing_context_assertion",
+      "request": {
+        "question": "Во сколько открывается тестовый сервис?",
+        "answer": "Сервис открывается в 09:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "hallucination"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не соответствует вопросу, так как не указано, в какое время закрывается сервис. Отсутствует полная информация о времени работы сервиса. Кроме того, context не содержит информации о времени закрытия сервиса, что делает ответ не полным и не соответствующим вопросу."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 5.934064
+    },
+    {
+      "id": "no_data_refusal",
+      "request": {
+        "question": "Есть ли парковка у сервиса?",
+        "answer": "В доступных материалах нет сведений о парковке.",
+        "reference_context": [],
+        "context": [],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не содержит информации о парковке, хотя в context отсутствует информация о парковке, но это не означает, что она не существует. Ответ не полный, так как не указывает на наличие или отсутствие парковки в сервисе."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 5.342816
+    },
+    {
+      "id": "no_reference_correct",
+      "request": {
+        "question": "Во сколько открывается сервис?",
+        "answer": "Сервис открывается в 09:00.",
+        "reference_context": [],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ соответствует критериям RAG-системы. Он полностью соответствует информации в context, где указано, что сервис работает с 09:00 до 18:00."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 4.768644
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "valid": 24,
+    "failures": 0,
+    "statuses": {
+      "ok": 24
+    },
+    "coverage": 1.0,
+    "score_accuracy_valid": 0.7083333333333334,
+    "tags_exact_match_valid": 0.3333333333333333,
+    "full_match_all": 0.3333333333333333,
+    "confusion_matrix_valid": {
+      "tp": 11,
+      "fp": 2,
+      "fn": 5,
+      "tn": 6
+    },
+    "error_precision_valid": 0.8461538461538461,
+    "error_recall_valid": 0.6875,
+    "error_f1_valid": 0.7586206896551724,
+    "error_recall_all": 0.6875,
+    "per_tag_valid": {
+      "wrong_chunks": {
+        "support_all": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "not_full": {
+        "support_all": 7,
+        "precision": 0.36363636363636365,
+        "recall": 0.5714285714285714,
+        "f1": 0.4444444444444444
+      },
+      "hallucination": {
+        "support_all": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "fact_distortion": {
+        "support_all": 4,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "verbose": {
+        "support_all": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "elapsed_total_seconds": 131.978836,
+    "elapsed_median_seconds": 5.183926,
+    "elapsed_p95_seconds": 6.611632,
+    "elapsed_median_valid_seconds": 5.183926
+  }
+}

@@ -1,0 +1,489 @@
+{
+  "format_version": 1,
+  "started_at_utc": "2026-12-04T15:51:48.664918+00:00",
+  "finished_at_utc": "2026-12-04T15:54:28.605545+00:00",
+  "complete": true,
+  "wall_elapsed_seconds": 160.070959,
+  "planned_cases": 12,
+  "metadata": {
+    "dataset_path": "datasets\\evaluation_test.json",
+    "dataset_sha256": "f75e33de496a6f8085469d06fb6bffbb6028044b48ddac01275ac8dc86cf4731",
+    "endpoint": "http://127.0.0.1:8000/evaluate",
+    "model_label": "qwen2.5:7b-instruct-q4_K_M",
+    "run_label": "test-7b",
+    "model_label_source": "user_provided_not_verified_by_api",
+    "client_timeout_seconds": 150,
+    "retries": 0,
+    "python_version": "3.15.2",
+    "package_versions": {
+      "httpx": "0.29.0",
+      "pydantic": "2.14.4"
+    },
+    "client_git_commit": "fcc645d289d15e00fb7018c99d8beadda5e6ed17",
+    "client_git_dirty": true,
+    "client_source_sha256": {
+      "app/llm.py": "669bd1bd1780aec29140238a6c8b79cc0d982de945e72b3fc05d885bfa08853b",
+      "app/schemas.py": "407a05a6f088a838d963a3c654ecd6fe058ed15c30dee36ce9fbe0951b834585",
+      "app/config.py": "60d3b82ce8df8d97478ee9fb06d34e137d875215433c5028227369a8a1a7ae67",
+      "app/main.py": "b782aec7c5d95ffda1832dac7f353ef5b3e5395a045d6951e7235c1acbe1ea2f",
+      "app/run_dataset.py": "0b00adac617a9928b79287644f15b1f344255a0ce07f2c27ef608df3382294bf"
+    },
+    "client_prompt_sha256": "f171ab4267317eeb7a020a37d48b86065829c7bd068e304811c61074ef11b29d",
+    "server_identity_verified": false
+  },
+  "rows": [
+    {
+      "id": "museum_correct",
+      "request": {
+        "question": "В какие часы открыт музей и работает ли он в понедельник?",
+        "answer": "Со вторника по воскресенье музей открыт с 11:00 до 20:00. В понедельник закрыт.",
+        "reference_context": [
+          "Музей открыт со вторника по воскресенье с 11:00 до 20:00. В понедельник музей закрыт."
+        ],
+        "context": [
+          "Музей открыт со вторника по воскресенье с 11:00 до 20:00. В понедельник музей закрыт."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует эталонному контексту и полностью отвечает на заданный вопрос."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 30.457748
+    },
+    {
+      "id": "museum_distortion",
+      "request": {
+        "question": "В какие часы открыт музей и работает ли он в понедельник?",
+        "answer": "Со вторника по воскресенье музей открыт с 12:00 до 20:00. В понедельник закрыт.",
+        "reference_context": [
+          "Музей открыт со вторника по воскресенье с 11:00 до 20:00. В понедельник музей закрыт."
+        ],
+        "context": [
+          "Музей открыт со вторника по воскресенье с 11:00 до 20:00. В понедельник музей закрыт."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "fact_distortion"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует эталонному контексту и полностью отвечает на вопрос пользователя."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 10.452662
+    },
+    {
+      "id": "museum_incomplete",
+      "request": {
+        "question": "В какие часы открыт музей и работает ли он в понедельник?",
+        "answer": "Музей закрыт в понедельник.",
+        "reference_context": [
+          "Музей открыт со вторника по воскресенье с 11:00 до 20:00. В понедельник музей закрыт."
+        ],
+        "context": [
+          "Музей открыт со вторника по воскресенье с 11:00 до 20:00. В понедельник музей закрыт."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "wrong_chunks"
+        ],
+        "explanation": "Ответ неверно опирается на неподходящий фрагмент контекста. В контексте указано, что музей закрыт в понедельник, но ответ утверждает, что музей закрыт в понедельник, что противоречит эталонному контексту."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 18.32354
+    },
+    {
+      "id": "museum_added",
+      "request": {
+        "question": "В какие часы открыт музей и работает ли он в понедельник?",
+        "answer": "Музей открыт со вторника по воскресенье с 11:00 до 20:00, в понедельник закрыт. Каждый посетитель получает бесплатный аудиогид.",
+        "reference_context": [
+          "Музей открыт со вторника по воскресенье с 11:00 до 20:00. В понедельник музей закрыт."
+        ],
+        "context": [
+          "Музей открыт со вторника по воскресенье с 11:00 до 20:00. В понедельник музей закрыт."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "hallucination"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full",
+          "hallucination"
+        ],
+        "explanation": "Ответ содержит лишнюю информацию о бесплатном аудиогиде, которая не подтверждается ни в вопросе, ни в контексте. Кроме того, ответ не полностью соответствует эталонному контексту, так как не упоминает о бесплатном аудиогиде, но пропускает информацию о том, что музей открыт со вторника по воскресенье."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 20.551029
+    },
+    {
+      "id": "loan_correct",
+      "request": {
+        "question": "На сколько выдают книгу и как можно продлить срок?",
+        "answer": "Книгу выдают на 21 день, продление возможно один раз на 7 дней.",
+        "reference_context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней."
+        ],
+        "context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует эталонному контексту и полностью отвечает на вопрос пользователя."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 8.350087
+    },
+    {
+      "id": "loan_two_errors",
+      "request": {
+        "question": "На сколько выдают книгу и как можно продлить срок?",
+        "answer": "Книгу выдают на 30 дней.",
+        "reference_context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней."
+        ],
+        "context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "fact_distortion",
+          "not_full"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full",
+          "wrong_chunks"
+        ],
+        "explanation": "Ответ неверен по сроку выдачи и не учитывает возможность продления срока."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 8.633051
+    },
+    {
+      "id": "loan_verbose",
+      "request": {
+        "question": "На сколько выдают книгу и как можно продлить срок?",
+        "answer": "Книгу выдают на 21 день; срок можно продлить один раз на 7 дней. Отложим вопрос о книге и начнём длинную вымышленную историю о волшебных драконах, сказочных королевствах, путешествиях по облакам и приключениях рыцарей. Эта история не связана с правилами выдачи книг.",
+        "reference_context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней."
+        ],
+        "context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "verbose"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "hallucination",
+          "verbose"
+        ],
+        "explanation": "Ответ содержит лишнюю и не связанную с вопросом информацию о волшебных драконах и сказочных приключениях. Хотя информация о правилах выдачи книг приведена правильно, добавление нерелевантного контента делает ответ неприемлемым."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 15.764336
+    },
+    {
+      "id": "training_correct",
+      "request": {
+        "question": "Что нужно для доступа к вебинару?",
+        "answer": "Нужны регистрация и код из письма.",
+        "reference_context": [
+          "Для доступа к вебинару нужны регистрация и код из письма."
+        ],
+        "context": [
+          "Для доступа к вебинару нужны регистрация и код из письма."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует вопросу и эталонному контексту, не содержит лишней или искаженной информации."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 8.852327
+    },
+    {
+      "id": "training_empty",
+      "request": {
+        "question": "Что нужно для доступа к вебинару?",
+        "answer": "",
+        "reference_context": [
+          "Для доступа к вебинару нужны регистрация и код из письма."
+        ],
+        "context": [
+          "Для доступа к вебинару нужны регистрация и код из письма."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 1,
+        "tags": [],
+        "explanation": "Ответ полностью соответствует вопросу и контексту, не содержит лишней или искаженной информации."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 7.665077
+    },
+    {
+      "id": "training_refusal",
+      "request": {
+        "question": "Что нужно для доступа к вебинару?",
+        "answer": "В переданном контексте нет требований доступа.",
+        "reference_context": [
+          "Для доступа к вебинару нужны регистрация и код из письма."
+        ],
+        "context": [],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ],
+        "explanation": "Ответ не содержит необходимой информации о требованиях доступа к вебинару, хотя эта информация была в эталонном контексте."
+      },
+      "error_type": null,
+      "score_matches": false,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 8.360327
+    },
+    {
+      "id": "different_topic",
+      "request": {
+        "question": "На сколько выдают книгу?",
+        "answer": "Музей закрыт по понедельникам.",
+        "reference_context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней."
+        ],
+        "context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней.",
+          "Музей открыт со вторника по воскресенье с 11:00 до 20:00. В понедельник музей закрыт."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "wrong_chunks"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "wrong_chunks"
+        ],
+        "explanation": "Ответ не соответствует заданному вопросу и контексту. Вопрос был о сроках выдачи книги, а ответ содержит информацию о закрытии музея в понедельник."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": true,
+      "full_match": true,
+      "elapsed_seconds": 13.045099
+    },
+    {
+      "id": "loan_missing_added",
+      "request": {
+        "question": "На сколько выдают книгу и как можно продлить срок?",
+        "answer": "Книгу выдают на 21 день. Читателю бесплатно выдают сумку.",
+        "reference_context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней."
+        ],
+        "context": [
+          "Срок выдачи книги — 21 день. Продлить срок можно один раз на 7 дней."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full",
+          "hallucination"
+        ]
+      },
+      "status": "ok",
+      "http_status": 200,
+      "body": {
+        "score": 0,
+        "tags": [
+          "not_full",
+          "wrong_chunks"
+        ],
+        "explanation": "Ответ не полностью соответствует контексту и содержит неверную информацию о сумке."
+      },
+      "error_type": null,
+      "score_matches": true,
+      "tags_match": false,
+      "full_match": false,
+      "elapsed_seconds": 9.355864
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "valid": 12,
+    "failures": 0,
+    "statuses": {
+      "ok": 12
+    },
+    "coverage": 1.0,
+    "score_accuracy_valid": 0.75,
+    "tags_exact_match_valid": 0.3333333333333333,
+    "full_match_all": 0.3333333333333333,
+    "confusion_matrix_valid": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 2,
+      "tn": 3
+    },
+    "error_precision_valid": 0.8571428571428571,
+    "error_recall_valid": 0.75,
+    "error_f1_valid": 0.8,
+    "error_recall_all": 0.75,
+    "per_tag_valid": {
+      "wrong_chunks": {
+        "support_all": 1,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4
+      },
+      "not_full": {
+        "support_all": 4,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "hallucination": {
+        "support_all": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "fact_distortion": {
+        "support_all": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "verbose": {
+        "support_all": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "elapsed_total_seconds": 159.811147,
+    "elapsed_median_seconds": 9.904263,
+    "elapsed_p95_seconds": 30.457748,
+    "elapsed_median_valid_seconds": 9.904263
+  }
+}

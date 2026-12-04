@@ -1,0 +1,197 @@
+{
+  "baseline_label": "baseline-3b",
+  "candidate_label": "candidate-7b",
+  "baseline_model_label": "qwen2.5:3b",
+  "candidate_model_label": "qwen2.5:7b-instruct-q4_K_M",
+  "server_identity_verified": false,
+  "metrics": {
+    "coverage": {
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0
+    },
+    "score_accuracy_valid": {
+      "baseline": 0.7083333333333334,
+      "candidate": 0.7083333333333334,
+      "delta": 0.0
+    },
+    "tags_exact_match_valid": {
+      "baseline": 0.3333333333333333,
+      "candidate": 0.375,
+      "delta": 0.041666666666666685
+    },
+    "full_match_all": {
+      "baseline": 0.3333333333333333,
+      "candidate": 0.375,
+      "delta": 0.041666666666666685
+    },
+    "error_precision_valid": {
+      "baseline": 0.8461538461538461,
+      "candidate": 0.9090909090909091,
+      "delta": 0.06293706293706292
+    },
+    "error_recall_valid": {
+      "baseline": 0.6875,
+      "candidate": 0.625,
+      "delta": -0.0625
+    },
+    "error_recall_all": {
+      "baseline": 0.6875,
+      "candidate": 0.625,
+      "delta": -0.0625
+    },
+    "elapsed_median_seconds": {
+      "baseline": 5.183926,
+      "candidate": 8.310118500000002,
+      "delta": 3.126192500000002
+    }
+  },
+  "improved": 2,
+  "regressed": 1,
+  "cases": [
+    {
+      "id": "hours_correct",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "hours_distortion",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "hours_incomplete",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "hours_two_errors",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "hours_addition",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "hours_missing_and_added",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "refund_correct",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "refund_distortion",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "refund_incomplete",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "refund_added",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "delivery_correct",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "delivery_distortion",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "delivery_incomplete",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "delivery_verbose",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "branch_correct",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "branch_wrong_chunk",
+      "transition": "improved",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "branch_empty_answer",
+      "transition": "regressed",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "booking_correct",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "booking_incomplete",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "booking_added",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "missing_context_refusal",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "missing_context_assertion",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "no_data_refusal",
+      "transition": "improved",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "no_reference_correct",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    }
+  ]
+}

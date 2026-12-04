@@ -1,0 +1,125 @@
+{
+  "baseline_label": "test-3b-verified",
+  "candidate_label": "test-7b",
+  "baseline_model_label": "qwen2.5:3b",
+  "candidate_model_label": "qwen2.5:7b-instruct-q4_K_M",
+  "server_identity_verified": false,
+  "metrics": {
+    "coverage": {
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0
+    },
+    "score_accuracy_valid": {
+      "baseline": 0.6666666666666666,
+      "candidate": 0.75,
+      "delta": 0.08333333333333337
+    },
+    "tags_exact_match_valid": {
+      "baseline": 0.3333333333333333,
+      "candidate": 0.3333333333333333,
+      "delta": 0.0
+    },
+    "full_match_all": {
+      "baseline": 0.3333333333333333,
+      "candidate": 0.3333333333333333,
+      "delta": 0.0
+    },
+    "error_precision_valid": {
+      "baseline": 0.8333333333333334,
+      "candidate": 0.8571428571428571,
+      "delta": 0.023809523809523725
+    },
+    "error_recall_valid": {
+      "baseline": 0.625,
+      "candidate": 0.75,
+      "delta": 0.125
+    },
+    "error_recall_all": {
+      "baseline": 0.625,
+      "candidate": 0.75,
+      "delta": 0.125
+    },
+    "elapsed_median_seconds": {
+      "baseline": 6.8138825,
+      "candidate": 9.904263,
+      "delta": 3.0903805
+    }
+  },
+  "improved": 0,
+  "regressed": 0,
+  "cases": [
+    {
+      "id": "museum_correct",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "museum_distortion",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "museum_incomplete",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "museum_added",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "loan_correct",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "loan_two_errors",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "loan_verbose",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "training_correct",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "training_empty",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "training_refusal",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "different_topic",
+      "transition": "unchanged_correct",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    },
+    {
+      "id": "loan_missing_added",
+      "transition": "unchanged_incorrect",
+      "baseline_status": "ok",
+      "candidate_status": "ok"
+    }
+  ]
+}
