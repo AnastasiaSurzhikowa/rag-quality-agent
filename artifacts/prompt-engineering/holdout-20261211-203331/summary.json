@@ -1,0 +1,3035 @@
+{
+  "complete": true,
+  "by_variant": {
+    "v0_baseline": {
+      "total": 108,
+      "valid": 108,
+      "failures": 0,
+      "statuses": {
+        "ok": 108
+      },
+      "coverage": 1.0,
+      "score_accuracy_valid": 0.6296296296296297,
+      "tags_exact_match_valid": 0.32407407407407407,
+      "full_match_all": 0.32407407407407407,
+      "confusion_matrix_valid": {
+        "tp": 44,
+        "fp": 12,
+        "fn": 28,
+        "tn": 24
+      },
+      "error_precision_valid": 0.7857142857142857,
+      "error_recall_valid": 0.6111111111111112,
+      "error_f1_valid": 0.6875,
+      "error_recall_all": 0.6111111111111112,
+      "per_tag_valid": {
+        "wrong_chunks": {
+          "support_all": 12,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666
+        },
+        "not_full": {
+          "support_all": 21,
+          "precision": 0.13636363636363635,
+          "recall": 0.14285714285714285,
+          "f1": 0.13953488372093023
+        },
+        "hallucination": {
+          "support_all": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "fact_distortion": {
+          "support_all": 18,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "verbose": {
+          "support_all": 12,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "elapsed_total_seconds": 1061.654104,
+      "elapsed_median_seconds": 9.366937499999999,
+      "elapsed_p95_seconds": 14.38514,
+      "elapsed_median_valid_seconds": 9.366937499999999,
+      "latency_min_seconds": 6.34658,
+      "latency_max_seconds": 16.325023,
+      "latency_mean_seconds": 9.830130592592592,
+      "latency_std_seconds": 2.161895370024111,
+      "usage": {
+        "attempts": 108,
+        "prompt_tokens": {
+          "measured_attempts": 108,
+          "measured_sum": 71955,
+          "total_all_attempts": 71955,
+          "mean_measured": 666.25
+        },
+        "completion_tokens": {
+          "measured_attempts": 108,
+          "measured_sum": 7952,
+          "total_all_attempts": 7952,
+          "mean_measured": 73.62962962962963
+        },
+        "total_tokens": {
+          "measured_attempts": 108,
+          "measured_sum": 79907,
+          "total_all_attempts": 79907,
+          "mean_measured": 739.8796296296297
+        }
+      },
+      "response_models": [
+        "qwen2.5:3b"
+      ],
+      "per_repeat": {
+        "1": {
+          "total": 36,
+          "valid": 36,
+          "failures": 0,
+          "statuses": {
+            "ok": 36
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 0.6388888888888888,
+          "tags_exact_match_valid": 0.3055555555555556,
+          "full_match_all": 0.3055555555555556,
+          "confusion_matrix_valid": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 9,
+            "tn": 8
+          },
+          "error_precision_valid": 0.7894736842105263,
+          "error_recall_valid": 0.625,
+          "error_f1_valid": 0.6976744186046512,
+          "error_recall_all": 0.625,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 4,
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666666
+            },
+            "not_full": {
+              "support_all": 7,
+              "precision": 0.125,
+              "recall": 0.14285714285714285,
+              "f1": 0.13333333333333333
+            },
+            "hallucination": {
+              "support_all": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fact_distortion": {
+              "support_all": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "elapsed_total_seconds": 386.389912,
+          "elapsed_median_seconds": 10.211037,
+          "elapsed_p95_seconds": 14.880826,
+          "elapsed_median_valid_seconds": 10.211037
+        },
+        "2": {
+          "total": 36,
+          "valid": 36,
+          "failures": 0,
+          "statuses": {
+            "ok": 36
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 0.6388888888888888,
+          "tags_exact_match_valid": 0.3333333333333333,
+          "full_match_all": 0.3333333333333333,
+          "confusion_matrix_valid": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 9,
+            "tn": 8
+          },
+          "error_precision_valid": 0.7894736842105263,
+          "error_recall_valid": 0.625,
+          "error_f1_valid": 0.6976744186046512,
+          "error_recall_all": 0.625,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 4,
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666666
+            },
+            "not_full": {
+              "support_all": 7,
+              "precision": 0.14285714285714285,
+              "recall": 0.14285714285714285,
+              "f1": 0.14285714285714285
+            },
+            "hallucination": {
+              "support_all": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fact_distortion": {
+              "support_all": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "elapsed_total_seconds": 338.476667,
+          "elapsed_median_seconds": 8.9709905,
+          "elapsed_p95_seconds": 13.156532,
+          "elapsed_median_valid_seconds": 8.9709905
+        },
+        "3": {
+          "total": 36,
+          "valid": 36,
+          "failures": 0,
+          "statuses": {
+            "ok": 36
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 0.6111111111111112,
+          "tags_exact_match_valid": 0.3333333333333333,
+          "full_match_all": 0.3333333333333333,
+          "confusion_matrix_valid": {
+            "tp": 14,
+            "fp": 4,
+            "fn": 10,
+            "tn": 8
+          },
+          "error_precision_valid": 0.7777777777777778,
+          "error_recall_valid": 0.5833333333333334,
+          "error_f1_valid": 0.6666666666666666,
+          "error_recall_all": 0.5833333333333334,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 4,
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666666
+            },
+            "not_full": {
+              "support_all": 7,
+              "precision": 0.14285714285714285,
+              "recall": 0.14285714285714285,
+              "f1": 0.14285714285714285
+            },
+            "hallucination": {
+              "support_all": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fact_distortion": {
+              "support_all": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "elapsed_total_seconds": 336.787525,
+          "elapsed_median_seconds": 8.7715575,
+          "elapsed_p95_seconds": 14.05914,
+          "elapsed_median_valid_seconds": 8.7715575
+        }
+      }
+    },
+    "v1_goal": {
+      "total": 108,
+      "valid": 108,
+      "failures": 0,
+      "statuses": {
+        "ok": 108
+      },
+      "coverage": 1.0,
+      "score_accuracy_valid": 0.6388888888888888,
+      "tags_exact_match_valid": 0.25,
+      "full_match_all": 0.25,
+      "confusion_matrix_valid": {
+        "tp": 42,
+        "fp": 9,
+        "fn": 30,
+        "tn": 27
+      },
+      "error_precision_valid": 0.8235294117647058,
+      "error_recall_valid": 0.5833333333333334,
+      "error_f1_valid": 0.6829268292682927,
+      "error_recall_all": 0.5833333333333334,
+      "per_tag_valid": {
+        "wrong_chunks": {
+          "support_all": 12,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "not_full": {
+          "support_all": 21,
+          "precision": 0.125,
+          "recall": 0.14285714285714285,
+          "f1": 0.13333333333333333
+        },
+        "hallucination": {
+          "support_all": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "fact_distortion": {
+          "support_all": 18,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "verbose": {
+          "support_all": 12,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "elapsed_total_seconds": 1011.2257,
+      "elapsed_median_seconds": 8.980529,
+      "elapsed_p95_seconds": 13.098163,
+      "elapsed_median_valid_seconds": 8.980529,
+      "latency_min_seconds": 4.271704,
+      "latency_max_seconds": 15.754349,
+      "latency_mean_seconds": 9.363200925925925,
+      "latency_std_seconds": 2.271672935780543,
+      "usage": {
+        "attempts": 108,
+        "prompt_tokens": {
+          "measured_attempts": 108,
+          "measured_sum": 83403,
+          "total_all_attempts": 83403,
+          "mean_measured": 772.25
+        },
+        "completion_tokens": {
+          "measured_attempts": 108,
+          "measured_sum": 6899,
+          "total_all_attempts": 6899,
+          "mean_measured": 63.879629629629626
+        },
+        "total_tokens": {
+          "measured_attempts": 108,
+          "measured_sum": 90302,
+          "total_all_attempts": 90302,
+          "mean_measured": 836.1296296296297
+        }
+      },
+      "response_models": [
+        "qwen2.5:3b"
+      ],
+      "per_repeat": {
+        "1": {
+          "total": 36,
+          "valid": 36,
+          "failures": 0,
+          "statuses": {
+            "ok": 36
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 0.6388888888888888,
+          "tags_exact_match_valid": 0.25,
+          "full_match_all": 0.25,
+          "confusion_matrix_valid": {
+            "tp": 14,
+            "fp": 3,
+            "fn": 10,
+            "tn": 9
+          },
+          "error_precision_valid": 0.8235294117647058,
+          "error_recall_valid": 0.5833333333333334,
+          "error_f1_valid": 0.6829268292682927,
+          "error_recall_all": 0.5833333333333334,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "not_full": {
+              "support_all": 7,
+              "precision": 0.125,
+              "recall": 0.14285714285714285,
+              "f1": 0.13333333333333333
+            },
+            "hallucination": {
+              "support_all": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fact_distortion": {
+              "support_all": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "elapsed_total_seconds": 353.665412,
+          "elapsed_median_seconds": 9.7039185,
+          "elapsed_p95_seconds": 14.949786,
+          "elapsed_median_valid_seconds": 9.7039185
+        },
+        "2": {
+          "total": 36,
+          "valid": 36,
+          "failures": 0,
+          "statuses": {
+            "ok": 36
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 0.6388888888888888,
+          "tags_exact_match_valid": 0.25,
+          "full_match_all": 0.25,
+          "confusion_matrix_valid": {
+            "tp": 14,
+            "fp": 3,
+            "fn": 10,
+            "tn": 9
+          },
+          "error_precision_valid": 0.8235294117647058,
+          "error_recall_valid": 0.5833333333333334,
+          "error_f1_valid": 0.6829268292682927,
+          "error_recall_all": 0.5833333333333334,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "not_full": {
+              "support_all": 7,
+              "precision": 0.125,
+              "recall": 0.14285714285714285,
+              "f1": 0.13333333333333333
+            },
+            "hallucination": {
+              "support_all": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fact_distortion": {
+              "support_all": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "elapsed_total_seconds": 324.725884,
+          "elapsed_median_seconds": 8.890533,
+          "elapsed_p95_seconds": 12.403751,
+          "elapsed_median_valid_seconds": 8.890533
+        },
+        "3": {
+          "total": 36,
+          "valid": 36,
+          "failures": 0,
+          "statuses": {
+            "ok": 36
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 0.6388888888888888,
+          "tags_exact_match_valid": 0.25,
+          "full_match_all": 0.25,
+          "confusion_matrix_valid": {
+            "tp": 14,
+            "fp": 3,
+            "fn": 10,
+            "tn": 9
+          },
+          "error_precision_valid": 0.8235294117647058,
+          "error_recall_valid": 0.5833333333333334,
+          "error_f1_valid": 0.6829268292682927,
+          "error_recall_all": 0.5833333333333334,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "not_full": {
+              "support_all": 7,
+              "precision": 0.125,
+              "recall": 0.14285714285714285,
+              "f1": 0.13333333333333333
+            },
+            "hallucination": {
+              "support_all": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fact_distortion": {
+              "support_all": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "elapsed_total_seconds": 332.834404,
+          "elapsed_median_seconds": 9.075471499999999,
+          "elapsed_p95_seconds": 12.78881,
+          "elapsed_median_valid_seconds": 9.075471499999999
+        }
+      }
+    },
+    "v8_decomposition": {
+      "total": 108,
+      "valid": 108,
+      "failures": 0,
+      "statuses": {
+        "ok": 108
+      },
+      "coverage": 1.0,
+      "score_accuracy_valid": 0.7222222222222222,
+      "tags_exact_match_valid": 0.3333333333333333,
+      "full_match_all": 0.3333333333333333,
+      "confusion_matrix_valid": {
+        "tp": 63,
+        "fp": 21,
+        "fn": 9,
+        "tn": 15
+      },
+      "error_precision_valid": 0.75,
+      "error_recall_valid": 0.875,
+      "error_f1_valid": 0.8076923076923077,
+      "error_recall_all": 0.875,
+      "per_tag_valid": {
+        "wrong_chunks": {
+          "support_all": 12,
+          "precision": 0.6428571428571429,
+          "recall": 0.75,
+          "f1": 0.6923076923076923
+        },
+        "not_full": {
+          "support_all": 21,
+          "precision": 0.225,
+          "recall": 0.42857142857142855,
+          "f1": 0.29508196721311475
+        },
+        "hallucination": {
+          "support_all": 15,
+          "precision": 0.3,
+          "recall": 0.6,
+          "f1": 0.4
+        },
+        "fact_distortion": {
+          "support_all": 18,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "verbose": {
+          "support_all": 12,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "elapsed_total_seconds": 1314.990927,
+      "elapsed_median_seconds": 12.035090499999999,
+      "elapsed_p95_seconds": 15.86906,
+      "elapsed_median_valid_seconds": 12.035090499999999,
+      "latency_min_seconds": 8.16255,
+      "latency_max_seconds": 17.345261,
+      "latency_mean_seconds": 12.175841916666666,
+      "latency_std_seconds": 2.096747490925291,
+      "usage": {
+        "attempts": 108,
+        "prompt_tokens": {
+          "measured_attempts": 108,
+          "measured_sum": 188028,
+          "total_all_attempts": 188028,
+          "mean_measured": 1741
+        },
+        "completion_tokens": {
+          "measured_attempts": 108,
+          "measured_sum": 8521,
+          "total_all_attempts": 8521,
+          "mean_measured": 78.89814814814815
+        },
+        "total_tokens": {
+          "measured_attempts": 108,
+          "measured_sum": 196549,
+          "total_all_attempts": 196549,
+          "mean_measured": 1819.898148148148
+        }
+      },
+      "response_models": [
+        "qwen2.5:3b"
+      ],
+      "per_repeat": {
+        "1": {
+          "total": 36,
+          "valid": 36,
+          "failures": 0,
+          "statuses": {
+            "ok": 36
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 0.7222222222222222,
+          "tags_exact_match_valid": 0.3333333333333333,
+          "full_match_all": 0.3333333333333333,
+          "confusion_matrix_valid": {
+            "tp": 21,
+            "fp": 7,
+            "fn": 3,
+            "tn": 5
+          },
+          "error_precision_valid": 0.75,
+          "error_recall_valid": 0.875,
+          "error_f1_valid": 0.8076923076923077,
+          "error_recall_all": 0.875,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 4,
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666666
+            },
+            "not_full": {
+              "support_all": 7,
+              "precision": 0.23076923076923078,
+              "recall": 0.42857142857142855,
+              "f1": 0.3
+            },
+            "hallucination": {
+              "support_all": 5,
+              "precision": 0.3,
+              "recall": 0.6,
+              "f1": 0.4
+            },
+            "fact_distortion": {
+              "support_all": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "elapsed_total_seconds": 464.286989,
+          "elapsed_median_seconds": 12.680094,
+          "elapsed_p95_seconds": 17.299433,
+          "elapsed_median_valid_seconds": 12.680094
+        },
+        "2": {
+          "total": 36,
+          "valid": 36,
+          "failures": 0,
+          "statuses": {
+            "ok": 36
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 0.7222222222222222,
+          "tags_exact_match_valid": 0.3333333333333333,
+          "full_match_all": 0.3333333333333333,
+          "confusion_matrix_valid": {
+            "tp": 21,
+            "fp": 7,
+            "fn": 3,
+            "tn": 5
+          },
+          "error_precision_valid": 0.75,
+          "error_recall_valid": 0.875,
+          "error_f1_valid": 0.8076923076923077,
+          "error_recall_all": 0.875,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 4,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            },
+            "not_full": {
+              "support_all": 7,
+              "precision": 0.21428571428571427,
+              "recall": 0.42857142857142855,
+              "f1": 0.2857142857142857
+            },
+            "hallucination": {
+              "support_all": 5,
+              "precision": 0.3,
+              "recall": 0.6,
+              "f1": 0.4
+            },
+            "fact_distortion": {
+              "support_all": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "elapsed_total_seconds": 422.850565,
+          "elapsed_median_seconds": 11.7081875,
+          "elapsed_p95_seconds": 15.569641,
+          "elapsed_median_valid_seconds": 11.7081875
+        },
+        "3": {
+          "total": 36,
+          "valid": 36,
+          "failures": 0,
+          "statuses": {
+            "ok": 36
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 0.7222222222222222,
+          "tags_exact_match_valid": 0.3333333333333333,
+          "full_match_all": 0.3333333333333333,
+          "confusion_matrix_valid": {
+            "tp": 21,
+            "fp": 7,
+            "fn": 3,
+            "tn": 5
+          },
+          "error_precision_valid": 0.75,
+          "error_recall_valid": 0.875,
+          "error_f1_valid": 0.8076923076923077,
+          "error_recall_all": 0.875,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 4,
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666666
+            },
+            "not_full": {
+              "support_all": 7,
+              "precision": 0.23076923076923078,
+              "recall": 0.42857142857142855,
+              "f1": 0.3
+            },
+            "hallucination": {
+              "support_all": 5,
+              "precision": 0.3,
+              "recall": 0.6,
+              "f1": 0.4
+            },
+            "fact_distortion": {
+              "support_all": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 4,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "elapsed_total_seconds": 427.853373,
+          "elapsed_median_seconds": 12.027714,
+          "elapsed_p95_seconds": 15.86906,
+          "elapsed_median_valid_seconds": 12.027714
+        }
+      }
+    }
+  },
+  "versus_baseline": [
+    {
+      "baseline": "v0_baseline",
+      "candidate": "v1_goal",
+      "paired_attempts": 108,
+      "improved": 3,
+      "regressed": 11,
+      "cases": [
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        }
+      ]
+    },
+    {
+      "baseline": "v0_baseline",
+      "candidate": "v8_decomposition",
+      "paired_attempts": 108,
+      "improved": 10,
+      "regressed": 9,
+      "cases": [
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        }
+      ]
+    }
+  ],
+  "versus_previous_selected": [
+    {
+      "baseline": "v0_baseline",
+      "candidate": "v1_goal",
+      "paired_attempts": 108,
+      "improved": 3,
+      "regressed": 11,
+      "cases": [
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        }
+      ]
+    },
+    {
+      "baseline": "v1_goal",
+      "candidate": "v8_decomposition",
+      "paired_attempts": 108,
+      "improved": 21,
+      "regressed": 12,
+      "cases": [
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_ceramics_added",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_ceramics_no_reference",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_ceramics_wrong_chunk",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_observatory_added",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_refusal",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_observatory_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_empty_answer",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_irrelevant_context_refusal",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_missing_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_prototype_wrong_chunk",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_added",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_correct",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_repair_incomplete",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_paraphrase",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_repair_wrong_chunk",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_distortion",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_paraphrase",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_two_errors",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_seeds_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 1,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 2,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_added",
+          "repeat": 3,
+          "transition": "improved"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 2,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_correct",
+          "repeat": 3,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_incomplete",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 1,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 2,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_storage_no_data_refusal",
+          "repeat": 3,
+          "transition": "regressed"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_verbose",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 2,
+          "transition": "unchanged_incorrect"
+        },
+        {
+          "id": "peh_storage_wrong_chunk",
+          "repeat": 3,
+          "transition": "unchanged_incorrect"
+        }
+      ]
+    }
+  ],
+  "warmup_usage": {
+    "attempts": 3,
+    "prompt_tokens": {
+      "measured_attempts": 3,
+      "measured_sum": 3101,
+      "total_all_attempts": 3101,
+      "mean_measured": 1033.6666666666667
+    },
+    "completion_tokens": {
+      "measured_attempts": 3,
+      "measured_sum": 191,
+      "total_all_attempts": 191,
+      "mean_measured": 63.666666666666664
+    },
+    "total_tokens": {
+      "measured_attempts": 3,
+      "measured_sum": 3292,
+      "total_all_attempts": 3292,
+      "mean_measured": 1097.3333333333333
+    }
+  },
+  "all_attempts_usage": {
+    "attempts": 327,
+    "prompt_tokens": {
+      "measured_attempts": 327,
+      "measured_sum": 346487,
+      "total_all_attempts": 346487,
+      "mean_measured": 1059.5932721712538
+    },
+    "completion_tokens": {
+      "measured_attempts": 327,
+      "measured_sum": 23563,
+      "total_all_attempts": 23563,
+      "mean_measured": 72.05810397553516
+    },
+    "total_tokens": {
+      "measured_attempts": 327,
+      "measured_sum": 370050,
+      "total_all_attempts": 370050,
+      "mean_measured": 1131.651376146789
+    }
+  },
+  "money_cost": null,
+  "money_cost_note": "Стоимость оборудования и электроэнергии не измерялась."
+}

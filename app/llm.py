@@ -1,4 +1,6 @@
 import json
+from dataclasses import dataclass
+from time import perf_counter
 from openai import AsyncOpenAI
 from pydantic import ValidationError
 from app.config import Settings
@@ -37,6 +39,24 @@ class LLMResponseError(RuntimeError):
     """Модель не вернула пригодный для использования результат."""
 
 
+@dataclass
+class LLMTrace:
+    """Измерения одного обращения; отсутствие данных обозначается None."""
+
+    response_model: str | None = None
+    finish_reason: str | None = None
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    total_tokens: int | None = None
+    cached_prompt_tokens: int | None = None
+    raw_content: str | None = None
+    llm_elapsed_seconds: float | None = None
+
+
+def _token_count(value) -> int | None:
+    return value if type(value) is int and value >= 0 else None
+
+
 def create_llm_client(settings: Settings) -> AsyncOpenAI:
     return AsyncOpenAI(
         base_url=str(settings.base_url),
@@ -50,7 +70,16 @@ async def evaluate_answer(
     request: EvaluationRequest,
     client: AsyncOpenAI,
     settings: Settings,
+    *,
+    system_prompt: str | None = None,
+    user_message: str | None = None,
+    trace: LLMTrace | None = None,
 ) -> EvaluationResult:
+    if system_prompt is None:
+        system_prompt = SYSTEM_PROMPT
+    elif not system_prompt.strip():
+        raise ValueError("Системный промпт не должен быть пустым.")
+
     temperature = (
         request.temperature
         if "temperature" in request.model_fields_set
@@ -59,39 +88,53 @@ async def evaluate_answer(
 
     input_data = request.model_dump(exclude={"temperature"})
 
-    response = await client.chat.completions.create(
-        model=settings.model,
-        temperature=temperature,
-        max_tokens=512,
-        stream=False,
-        messages=[
-            {
-                "role": "system",
-                "content": SYSTEM_PROMPT,
+    if user_message is None:
+        user_message = json.dumps(input_data, ensure_ascii=False)
+    elif not user_message.strip():
+        raise ValueError("Пользовательское сообщение не должно быть пустым.")
+
+    started = perf_counter()
+    try:
+        response = await client.chat.completions.create(
+            model=settings.model,
+            temperature=temperature,
+            max_tokens=512,
+            stream=False,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_message},
+            ],
+            response_format={
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "evaluation_result",
+                    "strict": True,
+                    "schema": EvaluationResult.model_json_schema(),
+                },
             },
-            {
-                "role": "user",
-                "content": json.dumps(
-                    input_data,
-                    ensure_ascii=False,
-                ),
-            },
-        ],
-        response_format={
-            "type": "json_schema",
-            "json_schema": {
-                "name": "evaluation_result",
-                "strict": True,
-                "schema": EvaluationResult.model_json_schema(),
-            },
-        },
-    )
+        )
+    finally:
+        if trace is not None:
+            trace.llm_elapsed_seconds = round(perf_counter() - started, 6)
+
+    if trace is not None:
+        trace.response_model = getattr(response, "model", None)
+        usage = getattr(response, "usage", None)
+        trace.prompt_tokens = _token_count(getattr(usage, "prompt_tokens", None))
+        trace.completion_tokens = _token_count(getattr(usage, "completion_tokens", None))
+        trace.total_tokens = _token_count(getattr(usage, "total_tokens", None))
+        details = getattr(usage, "prompt_tokens_details", None)
+        trace.cached_prompt_tokens = _token_count(getattr(details, "cached_tokens", None))
 
     if not response.choices:
         raise LLMResponseError("LLM не вернула вариантов ответа.")
 
     choice = response.choices[0]
     message = choice.message
+
+    if trace is not None:
+        trace.finish_reason = choice.finish_reason
+        trace.raw_content = message.content
 
     if message.refusal:
         raise LLMResponseError("LLM отказалась выполнять оценку.")

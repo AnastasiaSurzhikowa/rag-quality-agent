@@ -596,7 +596,7 @@ def main() -> int:
         required=True,
         help=(
             "Метка фактической настройки сервера; "
-            "API её не подтверждает."
+            "API ее не подтверждает."
         ),
     )
     parser.add_argument(

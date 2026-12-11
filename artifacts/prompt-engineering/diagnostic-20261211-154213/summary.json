@@ -1,0 +1,197 @@
+{
+  "complete": true,
+  "by_variant": {
+    "v0_baseline": {
+      "total": 1,
+      "valid": 1,
+      "failures": 0,
+      "statuses": {
+        "ok": 1
+      },
+      "coverage": 1.0,
+      "score_accuracy_valid": 1.0,
+      "tags_exact_match_valid": 1.0,
+      "full_match_all": 1.0,
+      "confusion_matrix_valid": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "error_precision_valid": null,
+      "error_recall_valid": null,
+      "error_f1_valid": null,
+      "error_recall_all": null,
+      "per_tag_valid": {
+        "wrong_chunks": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "not_full": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "hallucination": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "fact_distortion": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "verbose": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "elapsed_total_seconds": 21.413662,
+      "elapsed_median_seconds": 21.413662,
+      "elapsed_p95_seconds": 21.413662,
+      "elapsed_median_valid_seconds": 21.413662,
+      "latency_min_seconds": 21.413662,
+      "latency_max_seconds": 21.413662,
+      "latency_mean_seconds": 21.413662,
+      "latency_std_seconds": null,
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": {
+          "measured_attempts": 1,
+          "measured_sum": 521,
+          "total_all_attempts": 521,
+          "mean_measured": 521
+        },
+        "completion_tokens": {
+          "measured_attempts": 1,
+          "measured_sum": 65,
+          "total_all_attempts": 65,
+          "mean_measured": 65
+        },
+        "total_tokens": {
+          "measured_attempts": 1,
+          "measured_sum": 586,
+          "total_all_attempts": 586,
+          "mean_measured": 586
+        }
+      },
+      "response_models": [
+        "qwen2.5:3b"
+      ],
+      "per_repeat": {
+        "1": {
+          "total": 1,
+          "valid": 1,
+          "failures": 0,
+          "statuses": {
+            "ok": 1
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 1.0,
+          "tags_exact_match_valid": 1.0,
+          "full_match_all": 1.0,
+          "confusion_matrix_valid": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1
+          },
+          "error_precision_valid": null,
+          "error_recall_valid": null,
+          "error_f1_valid": null,
+          "error_recall_all": null,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "not_full": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "hallucination": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "fact_distortion": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "verbose": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          },
+          "elapsed_total_seconds": 21.413662,
+          "elapsed_median_seconds": 21.413662,
+          "elapsed_p95_seconds": 21.413662,
+          "elapsed_median_valid_seconds": 21.413662
+        }
+      }
+    }
+  },
+  "versus_baseline": [],
+  "versus_previous_selected": [],
+  "warmup_usage": {
+    "attempts": 0,
+    "prompt_tokens": {
+      "measured_attempts": 0,
+      "measured_sum": null,
+      "total_all_attempts": null,
+      "mean_measured": null
+    },
+    "completion_tokens": {
+      "measured_attempts": 0,
+      "measured_sum": null,
+      "total_all_attempts": null,
+      "mean_measured": null
+    },
+    "total_tokens": {
+      "measured_attempts": 0,
+      "measured_sum": null,
+      "total_all_attempts": null,
+      "mean_measured": null
+    }
+  },
+  "all_attempts_usage": {
+    "attempts": 1,
+    "prompt_tokens": {
+      "measured_attempts": 1,
+      "measured_sum": 521,
+      "total_all_attempts": 521,
+      "mean_measured": 521
+    },
+    "completion_tokens": {
+      "measured_attempts": 1,
+      "measured_sum": 65,
+      "total_all_attempts": 65,
+      "mean_measured": 65
+    },
+    "total_tokens": {
+      "measured_attempts": 1,
+      "measured_sum": 586,
+      "total_all_attempts": 586,
+      "mean_measured": 586
+    }
+  },
+  "money_cost": null,
+  "money_cost_note": "Стоимость оборудования и электроэнергии не измерялась."
+}

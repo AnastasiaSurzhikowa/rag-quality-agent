@@ -1,0 +1,3 @@
+﻿variant;attempts;valid;failures;score_accuracy_valid;tags_exact_match_valid;full_match_all;error_precision_valid;error_recall_valid;error_f1_valid;median_seconds;p95_seconds;prompt_tokens_total;completion_tokens_total;usage_measured_attempts
+v0_baseline;2;2;0;1.0;0.5;0.5;1.0;1.0;1.0;7.532992999999999;7.537703;1042;142;2
+v8_decomposition;2;2;0;1.0;0.5;0.5;1.0;1.0;1.0;7.430920500000001;9.684627;3192;131;2

@@ -1,0 +1,383 @@
+{
+  "complete": true,
+  "by_variant": {
+    "v0_baseline": {
+      "total": 2,
+      "valid": 2,
+      "failures": 0,
+      "statuses": {
+        "ok": 2
+      },
+      "coverage": 1.0,
+      "score_accuracy_valid": 1.0,
+      "tags_exact_match_valid": 0.5,
+      "full_match_all": 0.5,
+      "confusion_matrix_valid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "error_precision_valid": 1.0,
+      "error_recall_valid": 1.0,
+      "error_f1_valid": 1.0,
+      "error_recall_all": 1.0,
+      "per_tag_valid": {
+        "wrong_chunks": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "not_full": {
+          "support_all": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        },
+        "hallucination": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "fact_distortion": {
+          "support_all": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "verbose": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "elapsed_total_seconds": 15.065985999999999,
+      "elapsed_median_seconds": 7.532992999999999,
+      "elapsed_p95_seconds": 7.537703,
+      "elapsed_median_valid_seconds": 7.532992999999999,
+      "latency_min_seconds": 7.528283,
+      "latency_max_seconds": 7.537703,
+      "latency_mean_seconds": 7.532992999999999,
+      "latency_std_seconds": 0.00470999999999977,
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": {
+          "measured_attempts": 2,
+          "measured_sum": 1042,
+          "total_all_attempts": 1042,
+          "mean_measured": 521
+        },
+        "completion_tokens": {
+          "measured_attempts": 2,
+          "measured_sum": 142,
+          "total_all_attempts": 142,
+          "mean_measured": 71
+        },
+        "total_tokens": {
+          "measured_attempts": 2,
+          "measured_sum": 1184,
+          "total_all_attempts": 1184,
+          "mean_measured": 592
+        }
+      },
+      "response_models": [
+        "qwen2.5:3b"
+      ],
+      "per_repeat": {
+        "1": {
+          "total": 2,
+          "valid": 2,
+          "failures": 0,
+          "statuses": {
+            "ok": 2
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 1.0,
+          "tags_exact_match_valid": 0.5,
+          "full_match_all": 0.5,
+          "confusion_matrix_valid": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1
+          },
+          "error_precision_valid": 1.0,
+          "error_recall_valid": 1.0,
+          "error_f1_valid": 1.0,
+          "error_recall_all": 1.0,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "not_full": {
+              "support_all": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "hallucination": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "fact_distortion": {
+              "support_all": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          },
+          "elapsed_total_seconds": 15.065985999999999,
+          "elapsed_median_seconds": 7.532992999999999,
+          "elapsed_p95_seconds": 7.537703,
+          "elapsed_median_valid_seconds": 7.532992999999999
+        }
+      }
+    },
+    "v8_decomposition": {
+      "total": 2,
+      "valid": 2,
+      "failures": 0,
+      "statuses": {
+        "ok": 2
+      },
+      "coverage": 1.0,
+      "score_accuracy_valid": 1.0,
+      "tags_exact_match_valid": 0.5,
+      "full_match_all": 0.5,
+      "confusion_matrix_valid": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "error_precision_valid": 1.0,
+      "error_recall_valid": 1.0,
+      "error_f1_valid": 1.0,
+      "error_recall_all": 1.0,
+      "per_tag_valid": {
+        "wrong_chunks": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "not_full": {
+          "support_all": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        },
+        "hallucination": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "fact_distortion": {
+          "support_all": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "verbose": {
+          "support_all": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "elapsed_total_seconds": 14.861841000000002,
+      "elapsed_median_seconds": 7.430920500000001,
+      "elapsed_p95_seconds": 9.684627,
+      "elapsed_median_valid_seconds": 7.430920500000001,
+      "latency_min_seconds": 5.177214,
+      "latency_max_seconds": 9.684627,
+      "latency_mean_seconds": 7.430920500000001,
+      "latency_std_seconds": 2.2537065000000003,
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": {
+          "measured_attempts": 2,
+          "measured_sum": 3192,
+          "total_all_attempts": 3192,
+          "mean_measured": 1596
+        },
+        "completion_tokens": {
+          "measured_attempts": 2,
+          "measured_sum": 131,
+          "total_all_attempts": 131,
+          "mean_measured": 65.5
+        },
+        "total_tokens": {
+          "measured_attempts": 2,
+          "measured_sum": 3323,
+          "total_all_attempts": 3323,
+          "mean_measured": 1661.5
+        }
+      },
+      "response_models": [
+        "qwen2.5:3b"
+      ],
+      "per_repeat": {
+        "1": {
+          "total": 2,
+          "valid": 2,
+          "failures": 0,
+          "statuses": {
+            "ok": 2
+          },
+          "coverage": 1.0,
+          "score_accuracy_valid": 1.0,
+          "tags_exact_match_valid": 0.5,
+          "full_match_all": 0.5,
+          "confusion_matrix_valid": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 1
+          },
+          "error_precision_valid": 1.0,
+          "error_recall_valid": 1.0,
+          "error_f1_valid": 1.0,
+          "error_recall_all": 1.0,
+          "per_tag_valid": {
+            "wrong_chunks": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "not_full": {
+              "support_all": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "hallucination": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "fact_distortion": {
+              "support_all": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "verbose": {
+              "support_all": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          },
+          "elapsed_total_seconds": 14.861841000000002,
+          "elapsed_median_seconds": 7.430920500000001,
+          "elapsed_p95_seconds": 9.684627,
+          "elapsed_median_valid_seconds": 7.430920500000001
+        }
+      }
+    }
+  },
+  "versus_baseline": [
+    {
+      "baseline": "v0_baseline",
+      "candidate": "v8_decomposition",
+      "paired_attempts": 2,
+      "improved": 0,
+      "regressed": 0,
+      "cases": [
+        {
+          "id": "hours_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "hours_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        }
+      ]
+    }
+  ],
+  "versus_previous_selected": [
+    {
+      "baseline": "v0_baseline",
+      "candidate": "v8_decomposition",
+      "paired_attempts": 2,
+      "improved": 0,
+      "regressed": 0,
+      "cases": [
+        {
+          "id": "hours_correct",
+          "repeat": 1,
+          "transition": "unchanged_correct"
+        },
+        {
+          "id": "hours_distortion",
+          "repeat": 1,
+          "transition": "unchanged_incorrect"
+        }
+      ]
+    }
+  ],
+  "warmup_usage": {
+    "attempts": 2,
+    "prompt_tokens": {
+      "measured_attempts": 2,
+      "measured_sum": 2117,
+      "total_all_attempts": 2117,
+      "mean_measured": 1058.5
+    },
+    "completion_tokens": {
+      "measured_attempts": 2,
+      "measured_sum": 124,
+      "total_all_attempts": 124,
+      "mean_measured": 62
+    },
+    "total_tokens": {
+      "measured_attempts": 2,
+      "measured_sum": 2241,
+      "total_all_attempts": 2241,
+      "mean_measured": 1120.5
+    }
+  },
+  "all_attempts_usage": {
+    "attempts": 6,
+    "prompt_tokens": {
+      "measured_attempts": 6,
+      "measured_sum": 6351,
+      "total_all_attempts": 6351,
+      "mean_measured": 1058.5
+    },
+    "completion_tokens": {
+      "measured_attempts": 6,
+      "measured_sum": 397,
+      "total_all_attempts": 397,
+      "mean_measured": 66.16666666666667
+    },
+    "total_tokens": {
+      "measured_attempts": 6,
+      "measured_sum": 6748,
+      "total_all_attempts": 6748,
+      "mean_measured": 1124.6666666666667
+    }
+  },
+  "money_cost": null,
+  "money_cost_note": "Стоимость оборудования и электроэнергии не измерялась."
+}
