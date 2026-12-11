@@ -1,0 +1,4 @@
+﻿run_folder;schema_version;model;attempts;json_syntax_valid;valid;failures;accepted_score_matches;full_matches;full_match_all;median_seconds;mean_seconds;elapsed_seconds_total;prompt_tokens_total;completion_tokens_total;total_tokens
+demo-20261211-231022;sgr-v1;qwen2.5:3b;5;5;4;1;1;1;0.2;19.74449;21.1225992;105.612996;4001;1096;5097
+demo-7b-20261211-231901;sgr-v1;qwen2.5:7b-instruct-q4_K_M;5;5;4;1;1;1;0.2;42.343451;48.0097322;240.048661;4001;1188;5189
+demo-v2-3b-20261211-233139;sgr-v2;qwen2.5:3b;5;5;3;2;3;1;0.2;68.19081;69.0213898;345.106949;8491;2924;11415

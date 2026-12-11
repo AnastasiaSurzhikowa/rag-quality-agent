@@ -1,0 +1,6 @@
+﻿id;status;full_match;elapsed_seconds;prompt_tokens;completion_tokens;total_tokens
+hours_correct;ok;True;86.356984;1707;458;2165
+hours_distortion;ok;False;68.65801;1707;643;2350
+hours_incomplete;validation_error;False;58.390705;1696;557;2253
+hours_addition;ok;False;68.19081;1712;656;2368
+missing_context_refusal;validation_error;False;63.51044;1669;610;2279

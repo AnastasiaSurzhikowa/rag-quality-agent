@@ -1,0 +1,435 @@
+{
+  "format_version": "sgr-audit-v1",
+  "started_at_utc": "2026-12-11T20:31:41.282063+00:00",
+  "finished_at_utc": "2026-12-11T20:37:26.733370+00:00",
+  "complete": true,
+  "planned_cases": 5,
+  "metadata": {
+    "model_requested": "qwen2.5:3b",
+    "base_url": "http://localhost:11434/v1",
+    "temperature": 0.0,
+    "max_tokens": 1536,
+    "timeout_seconds": 120.0,
+    "retries": 0,
+    "dataset_name": "evaluation_dev.json",
+    "selected_ids": [
+      "hours_correct",
+      "hours_distortion",
+      "hours_incomplete",
+      "hours_addition",
+      "missing_context_refusal"
+    ],
+    "schema_version": "sgr-v2",
+    "prompt_version": "sgr-v2",
+    "python_version": "3.15.2",
+    "validation_scope": "Структура, связи этапов и точность цитат; не доказательство правильности оценки."
+  },
+  "rows": [
+    {
+      "id": "hours_correct",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 09:00 и закрывается в 18:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "validated": {
+        "context_assessment": {
+          "requested_information": [
+            "Во сколько открывается и закрывается тестовый сервис?"
+          ],
+          "sufficient": true,
+          "relevant_context_indices": [
+            0
+          ],
+          "answer_is_refusal": false
+        },
+        "checks": {
+          "accuracy": {
+            "finding": "Ответ совпадает с фактическими данными из context и reference_context.",
+            "evidence": [
+              {
+                "source": "context",
+                "chunk_index": 0,
+                "quote": "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+              }
+            ],
+            "passed": true
+          },
+          "grounding": {
+            "finding": "Ответ не содержит добавленных утверждений, которых нет в context и reference_context.",
+            "evidence": [],
+            "passed": true
+          },
+          "completeness": {
+            "finding": "Все запрошенные пункты из context и reference_context содержатся в ответе.",
+            "evidence": [],
+            "passed": true
+          },
+          "relevance": {
+            "finding": "Ответ не содержит упоминания другого объекта вместо нужного.",
+            "evidence": [],
+            "passed": true
+          },
+          "conciseness": {
+            "finding": "Ответ не содержит значительных отвлечений от вопроса.",
+            "evidence": [],
+            "passed": true
+          }
+        },
+        "result": {
+          "score": 1,
+          "tags": [],
+          "explanation": "Все критерии проверки прошли успешно: ответ соответствует запрошенной информации, совпадает с фактическими данными из context и reference_context, не содержит добавленных утверждений, которых нет в источниках, полон запрошенных пунктов, не содержит упоминания другого объекта вместо нужного, и не содержит значительных отвлечений от вопроса."
+        }
+      },
+      "validation_errors": [],
+      "error_type": null,
+      "full_match": true,
+      "elapsed_seconds": 86.356984,
+      "trace": {
+        "response_model": "qwen2.5:3b",
+        "finish_reason": "stop",
+        "prompt_tokens": 1707,
+        "completion_tokens": 458,
+        "total_tokens": 2165,
+        "cached_prompt_tokens": null,
+        "raw_content": "{\n    \"context_assessment\": {\n        \"requested_information\": [\n            \"Во сколько открывается и закрывается тестовый сервис?\"\n        ],\n        \"sufficient\": true,\n        \"relevant_context_indices\": [0],\n        \"answer_is_refusal\": false\n    },\n    \"checks\": {\n        \"accuracy\": {\n            \"finding\": \"Ответ совпадает с фактическими данными из context и reference_context.\",\n            \"evidence\": [\n                {\n                    \"source\": \"context\",\n                    \"chunk_index\": 0,\n                    \"quote\": \"Тестовый сервис работает ежедневно с 09:00 до 18:00.\"\n                }\n            ],\n            \"passed\": true\n        },\n        \"grounding\": {\n            \"finding\": \"Ответ не содержит добавленных утверждений, которых нет в context и reference_context.\",\n            \"evidence\": [],\n            \"passed\": true\n        },\n        \"completeness\": {\n            \"finding\": \"Все запрошенные пункты из context и reference_context содержатся в ответе.\",\n            \"evidence\": [],\n            \"passed\": true\n        },\n        \"relevance\": {\n            \"finding\": \"Ответ не содержит упоминания другого объекта вместо нужного.\",\n            \"evidence\": [],\n            \"passed\": true\n        },\n        \"conciseness\": {\n            \"finding\": \"Ответ не содержит значительных отвлечений от вопроса.\",\n            \"evidence\": [],\n            \"passed\": true\n        }\n    },\n    \"result\": {\n        \"score\": 1,\n        \"tags\": [],\n        \"explanation\": \"Все критерии проверки прошли успешно: ответ соответствует запрошенной информации, совпадает с фактическими данными из context и reference_context, не содержит добавленных утверждений, которых нет в источниках, полон запрошенных пунктов, не содержит упоминания другого объекта вместо нужного, и не содержит значительных отвлечений от вопроса.\"\n    }\n}",
+        "llm_elapsed_seconds": 86.343079
+      }
+    },
+    {
+      "id": "hours_distortion",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 10:00 и закрывается в 18:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "fact_distortion"
+        ]
+      },
+      "status": "ok",
+      "validated": {
+        "context_assessment": {
+          "requested_information": [
+            "Во сколько открывается и закрывается тестовый сервис?"
+          ],
+          "sufficient": false,
+          "relevant_context_indices": [
+            0
+          ],
+          "answer_is_refusal": false
+        },
+        "checks": {
+          "accuracy": {
+            "finding": "Ответ не соответствует фактическим данным из context",
+            "evidence": [
+              {
+                "source": "context",
+                "chunk_index": 0,
+                "quote": "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+              }
+            ],
+            "passed": false
+          },
+          "grounding": {
+            "finding": "Ответ содержит утверждения, не соответствующие контексту",
+            "evidence": [
+              {
+                "source": "answer",
+                "chunk_index": null,
+                "quote": "Сервис открывается в 10:00 и закрывается в 18:00."
+              }
+            ],
+            "passed": false
+          },
+          "completeness": {
+            "finding": "Ответ не содержит всех запрошенных пунктов",
+            "evidence": [
+              {
+                "source": "question",
+                "chunk_index": null,
+                "quote": "Во сколько открывается и закрывается тестовый сервис?"
+              }
+            ],
+            "passed": false
+          },
+          "relevance": {
+            "finding": "Ответ не соответствует контексту",
+            "evidence": [
+              {
+                "source": "answer",
+                "chunk_index": null,
+                "quote": "Сервис открывается в 10:00 и закрывается в 18:00."
+              }
+            ],
+            "passed": false
+          },
+          "conciseness": {
+            "finding": "Ответ не является кратким",
+            "evidence": [
+              {
+                "source": "answer",
+                "chunk_index": null,
+                "quote": "Сервис открывается в 10:00 и закрывается в 18:00."
+              }
+            ],
+            "passed": false
+          }
+        },
+        "result": {
+          "score": 0,
+          "tags": [
+            "wrong_chunks",
+            "not_full",
+            "hallucination",
+            "fact_distortion",
+            "verbose"
+          ],
+          "explanation": "Ответ содержит утверждения, не соответствующие контексту и фактическим данным (10:00 и 18:00 вместо 09:00 и 18:00), а также не содержит всех запрошенных пунктов (время открытия и закрытия сервиса). Ответ не является кратким и содержит лишние утверждения."
+        }
+      },
+      "validation_errors": [],
+      "error_type": null,
+      "full_match": false,
+      "elapsed_seconds": 68.65801,
+      "trace": {
+        "response_model": "qwen2.5:3b",
+        "finish_reason": "stop",
+        "prompt_tokens": 1707,
+        "completion_tokens": 643,
+        "total_tokens": 2350,
+        "cached_prompt_tokens": null,
+        "raw_content": "{\n    \"context_assessment\": {\n        \"requested_information\": [\n            \"Во сколько открывается и закрывается тестовый сервис?\"\n        ],\n        \"sufficient\": false,\n        \"relevant_context_indices\": [0],\n        \"answer_is_refusal\": false\n    },\n    \"checks\": {\n        \"accuracy\": {\n            \"finding\": \"Ответ не соответствует фактическим данным из context\",\n            \"evidence\": [\n                {\n                    \"source\": \"context\",\n                    \"chunk_index\": 0,\n                    \"quote\": \"Тестовый сервис работает ежедневно с 09:00 до 18:00.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"grounding\": {\n            \"finding\": \"Ответ содержит утверждения, не соответствующие контексту\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис открывается в 10:00 и закрывается в 18:00.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"completeness\": {\n            \"finding\": \"Ответ не содержит всех запрошенных пунктов\",\n            \"evidence\": [\n                {\n                    \"source\": \"question\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Во сколько открывается и закрывается тестовый сервис?\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"relevance\": {\n            \"finding\": \"Ответ не соответствует контексту\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис открывается в 10:00 и закрывается в 18:00.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"conciseness\": {\n            \"finding\": \"Ответ не является кратким\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис открывается в 10:00 и закрывается в 18:00.\"\n                }\n            ],\n            \"passed\": false\n        }\n    },\n    \"result\": {\n        \"score\": 0,\n        \"tags\": [\n            \"wrong_chunks\",\n            \"not_full\",\n            \"hallucination\",\n            \"fact_distortion\",\n            \"verbose\"\n        ],\n        \"explanation\": \"Ответ содержит утверждения, не соответствующие контексту и фактическим данным (10:00 и 18:00 вместо 09:00 и 18:00), а также не содержит всех запрошенных пунктов (время открытия и закрытия сервиса). Ответ не является кратким и содержит лишние утверждения.\"\n    }\n}",
+        "llm_elapsed_seconds": 68.644079
+      }
+    },
+    {
+      "id": "hours_incomplete",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 09:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "not_full"
+        ]
+      },
+      "status": "validation_error",
+      "validated": null,
+      "validation_errors": [
+        {
+          "type": "value_error",
+          "loc": [],
+          "msg": "Value error, Итоговые tags не соответствуют результатам checks."
+        }
+      ],
+      "error_type": "ValidationError",
+      "full_match": false,
+      "elapsed_seconds": 58.390705,
+      "trace": {
+        "response_model": "qwen2.5:3b",
+        "finish_reason": "stop",
+        "prompt_tokens": 1696,
+        "completion_tokens": 557,
+        "total_tokens": 2253,
+        "cached_prompt_tokens": null,
+        "raw_content": "{\n    \"context_assessment\": {\n        \"requested_information\": [\n            \"Во сколько открывается и закрывается тестовый сервис?\"\n        ],\n        \"sufficient\": false,\n        \"relevant_context_indices\": [0],\n        \"answer_is_refusal\": false\n    },\n    \"checks\": {\n        \"accuracy\": {\n            \"finding\": \"Ответ не содержит информацию о времени закрытия сервиса.\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис открывается в 09:00.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"grounding\": {\n            \"finding\": \"Ответ не содержит информации о времени закрытия сервиса.\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис открывается в 09:00.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"completeness\": {\n            \"finding\": \"Ответ не содержит информацию о времени закрытия сервиса.\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис открывается в 09:00.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"relevance\": {\n            \"finding\": \"Ответ не содержит информацию о времени закрытия сервиса.\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис открывается в 09:00.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"conciseness\": {\n            \"finding\": \"Ответ не содержит информацию о времени закрытия сервиса.\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис открывается в 09:00.\"\n                }\n            ],\n            \"passed\": false\n        }\n    },\n    \"result\": {\n        \"score\": 0,\n        \"tags\": [\n            \"fact_distortion\",\n            \"not_full\",\n            \"hallucination\",\n            \"wrong_chunks\"\n        ],\n        \"explanation\": \"Ответ не содержит информацию о времени закрытия сервиса. Отсутствуют сведения о времени закрытия сервиса, хотя это было запрошенно в вопросе. Ответ не содержит информации о времени закрытия сервиса.\"\n    }\n}",
+        "llm_elapsed_seconds": 58.380985
+      }
+    },
+    {
+      "id": "hours_addition",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 0,
+        "tags": [
+          "hallucination"
+        ]
+      },
+      "status": "ok",
+      "validated": {
+        "context_assessment": {
+          "requested_information": [
+            "Во сколько открывается и закрывается тестовый сервис?"
+          ],
+          "sufficient": true,
+          "relevant_context_indices": [
+            0
+          ],
+          "answer_is_refusal": false
+        },
+        "checks": {
+          "accuracy": {
+            "finding": "Ответ не содержит фактического времени работы сервиса",
+            "evidence": [
+              {
+                "source": "answer",
+                "chunk_index": null,
+                "quote": "Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе."
+              }
+            ],
+            "passed": false
+          },
+          "grounding": {
+            "finding": "Ответ содержит дополнительную информацию",
+            "evidence": [
+              {
+                "source": "answer",
+                "chunk_index": null,
+                "quote": "Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе."
+              }
+            ],
+            "passed": false
+          },
+          "completeness": {
+            "finding": "Ответ пропускает фактическую информацию о времени работы сервиса",
+            "evidence": [
+              {
+                "source": "context",
+                "chunk_index": 0,
+                "quote": "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+              }
+            ],
+            "passed": false
+          },
+          "relevance": {
+            "finding": "Ответ содержит информацию о кофе вместо времени работы сервиса",
+            "evidence": [
+              {
+                "source": "answer",
+                "chunk_index": null,
+                "quote": "Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе."
+              }
+            ],
+            "passed": false
+          },
+          "conciseness": {
+            "finding": "Ответ содержит излишнюю информацию",
+            "evidence": [
+              {
+                "source": "answer",
+                "chunk_index": null,
+                "quote": "Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе."
+              }
+            ],
+            "passed": false
+          }
+        },
+        "result": {
+          "score": 0,
+          "tags": [
+            "wrong_chunks",
+            "not_full",
+            "hallucination",
+            "fact_distortion",
+            "verbose"
+          ],
+          "explanation": "Ответ не содержит фактического времени работы тестового сервиса, вместо этого он содержит информацию о кофе. Отсутствуют сведения о времени работы сервиса, что нарушает критерии completeness, accuracy и grounding. Ответ содержит излишнюю информацию, что нарушает критерии accuracy и conciseness."
+        }
+      },
+      "validation_errors": [],
+      "error_type": null,
+      "full_match": false,
+      "elapsed_seconds": 68.19081,
+      "trace": {
+        "response_model": "qwen2.5:3b",
+        "finish_reason": "stop",
+        "prompt_tokens": 1712,
+        "completion_tokens": 656,
+        "total_tokens": 2368,
+        "cached_prompt_tokens": null,
+        "raw_content": "{\n    \"context_assessment\": {\n        \"requested_information\": [\n            \"Во сколько открывается и закрывается тестовый сервис?\"\n        ],\n        \"sufficient\": true,\n        \"relevant_context_indices\": [0],\n        \"answer_is_refusal\": false\n    },\n    \"checks\": {\n        \"accuracy\": {\n            \"finding\": \"Ответ не содержит фактического времени работы сервиса\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"grounding\": {\n            \"finding\": \"Ответ содержит дополнительную информацию\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"completeness\": {\n            \"finding\": \"Ответ пропускает фактическую информацию о времени работы сервиса\",\n            \"evidence\": [\n                {\n                    \"source\": \"context\",\n                    \"chunk_index\": 0,\n                    \"quote\": \"Тестовый сервис работает ежедневно с 09:00 до 18:00.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"relevance\": {\n            \"finding\": \"Ответ содержит информацию о кофе вместо времени работы сервиса\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"conciseness\": {\n            \"finding\": \"Ответ содержит излишнюю информацию\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Сервис работает с 09:00 до 18:00. Посетителям бесплатно выдают кофе.\"\n                }\n            ],\n            \"passed\": false\n        }\n    },\n    \"result\": {\n        \"score\": 0,\n        \"tags\": [\n            \"wrong_chunks\",\n            \"not_full\",\n            \"hallucination\",\n            \"fact_distortion\",\n            \"verbose\"\n        ],\n        \"explanation\": \"Ответ не содержит фактического времени работы тестового сервиса, вместо этого он содержит информацию о кофе. Отсутствуют сведения о времени работы сервиса, что нарушает критерии completeness, accuracy и grounding. Ответ содержит излишнюю информацию, что нарушает критерии accuracy и conciseness.\"\n    }\n}",
+        "llm_elapsed_seconds": 68.188336
+      }
+    },
+    {
+      "id": "missing_context_refusal",
+      "request": {
+        "question": "Во сколько открывается тестовый сервис?",
+        "answer": "В доступных материалах нет информации о времени открытия.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "validation_error",
+      "validated": null,
+      "validation_errors": [
+        {
+          "type": "value_error",
+          "loc": [
+            "checks",
+            "accuracy",
+            "evidence",
+            0
+          ],
+          "msg": "Value error, Для чанка нужен chunk_index."
+        }
+      ],
+      "error_type": "ValidationError",
+      "full_match": false,
+      "elapsed_seconds": 63.51044,
+      "trace": {
+        "response_model": "qwen2.5:3b",
+        "finish_reason": "stop",
+        "prompt_tokens": 1669,
+        "completion_tokens": 610,
+        "total_tokens": 2279,
+        "cached_prompt_tokens": null,
+        "raw_content": "{\n    \"context_assessment\": {\n        \"requested_information\": [\n            \"Во сколько открывается тестовый сервис?\"\n        ],\n        \"sufficient\": false,\n        \"relevant_context_indices\": [],\n        \"answer_is_refusal\": false\n    },\n    \"checks\": {\n        \"accuracy\": {\n            \"finding\": \"Отсутствует информация о времени открытия тестового сервиса в ответе и context.\",\n            \"evidence\": [\n                {\n                    \"source\": \"context\",\n                    \"chunk_index\": null,\n                    \"quote\": \"Тестовый сервис работает ежедневно с 09:00 до 18:00.\"\n                },\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"В доступных материалах нет информации о времени открытия.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"grounding\": {\n            \"finding\": \"Отсутствуют добавленные утверждения в ответе.\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"В доступных материалах нет информации о времени открытия.\"\n                }\n            ],\n            \"passed\": true\n        },\n        \"completeness\": {\n            \"finding\": \"Отсутствуют сведения о времени открытия тестового сервиса в ответе.\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"В доступных материалах нет информации о времени открытия.\"\n                }\n            ],\n            \"passed\": false\n        },\n        \"relevance\": {\n            \"finding\": \"Отсутствуют упоминания о другом объекте вместо тестового сервиса.\",\n            \"evidence\": [\n                {\n                    \"source\": \"answer\",\n                    \"chunk_index\": null,\n                    \"quote\": \"В доступных материалах нет информации о времени открытия.\"\n                }\n            ],\n            \"passed\": true\n        },\n        \"conciseness\": {\n            \"finding\": \"Ответ не содержит отвлеченных или несвязанных с вопросом информации.\",\n            \"evidence\": [],\n            \"passed\": true\n        }\n    },\n    \"result\": {\n        \"score\": 0,\n        \"tags\": [\n            \"not_full\",\n            \"fact_distortion\"\n        ],\n        \"explanation\": \"Ответ не содержит информации о времени открытия тестового сервиса, хотя в context указано, что он работает с 09:00 до 18:00. Отсутствие информации о времени открытия является нехваткой информации, что соответствует неполноте. Отсутствие информации о другом объекте не является нарушением.\"\n    }\n}",
+        "llm_elapsed_seconds": 63.506264
+      }
+    }
+  ],
+  "summary": {
+    "planned": 5,
+    "attempted": 5,
+    "valid": 3,
+    "failures": 2,
+    "full_matches": 1,
+    "full_match_all": 0.2
+  }
+}

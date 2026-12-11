@@ -1,0 +1,2 @@
+﻿id;status;full_match;elapsed_seconds;prompt_tokens;completion_tokens;total_tokens
+hours_correct;ok;True;43.023835;809;212;1021

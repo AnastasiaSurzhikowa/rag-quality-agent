@@ -1,0 +1,71 @@
+{
+  "format_version": "sgr-audit-v1",
+  "started_at_utc": "2026-12-11T20:17:10.900724+00:00",
+  "finished_at_utc": "2026-12-11T20:18:55.193543+00:00",
+  "complete": false,
+  "planned_cases": 5,
+  "metadata": {
+    "model_requested": "qwen2.5:7b-instruct-q4_K_M",
+    "base_url": "http://localhost:11434/v1",
+    "temperature": 0.0,
+    "max_tokens": 1536,
+    "timeout_seconds": 120.0,
+    "retries": 0,
+    "dataset_name": "evaluation_dev.json",
+    "selected_ids": [
+      "hours_correct",
+      "hours_distortion",
+      "hours_incomplete",
+      "hours_addition",
+      "missing_context_refusal"
+    ],
+    "schema_version": "sgr-v1",
+    "prompt_version": "sgr-v1",
+    "python_version": "3.15.2",
+    "validation_scope": "Структура, связи этапов и точность цитат; не доказательство правильности оценки."
+  },
+  "rows": [
+    {
+      "id": "hours_correct",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 09:00 и закрывается в 18:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "interrupted",
+      "validated": null,
+      "validation_errors": [],
+      "error_type": null,
+      "full_match": false,
+      "elapsed_seconds": 103.750902,
+      "trace": {
+        "response_model": null,
+        "finish_reason": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_prompt_tokens": null,
+        "raw_content": null,
+        "llm_elapsed_seconds": 103.720456
+      }
+    }
+  ],
+  "summary": {
+    "planned": 5,
+    "attempted": 1,
+    "valid": 0,
+    "failures": 1,
+    "full_matches": 0,
+    "full_match_all": 0.0
+  }
+}

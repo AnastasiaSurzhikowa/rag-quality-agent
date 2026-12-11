@@ -1,0 +1,106 @@
+{
+  "format_version": "sgr-audit-v1",
+  "started_at_utc": "2026-12-11T20:08:02.619456+00:00",
+  "finished_at_utc": "2026-12-11T20:08:45.816562+00:00",
+  "complete": true,
+  "planned_cases": 1,
+  "metadata": {
+    "model_requested": "qwen2.5:3b",
+    "base_url": "http://localhost:11434/v1",
+    "temperature": 0.0,
+    "max_tokens": 1536,
+    "timeout_seconds": 120.0,
+    "retries": 0,
+    "dataset_name": "evaluation_dev.json",
+    "selected_ids": [
+      "hours_correct"
+    ],
+    "schema_version": "sgr-v1",
+    "prompt_version": "sgr-v1",
+    "python_version": "3.15.2",
+    "validation_scope": "Структура, связи этапов и точность цитат; не доказательство правильности оценки."
+  },
+  "rows": [
+    {
+      "id": "hours_correct",
+      "request": {
+        "question": "Во сколько открывается и закрывается тестовый сервис?",
+        "answer": "Сервис открывается в 09:00 и закрывается в 18:00.",
+        "reference_context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "context": [
+          "Тестовый сервис работает ежедневно с 09:00 до 18:00."
+        ],
+        "temperature": 0.0
+      },
+      "expected": {
+        "score": 1,
+        "tags": []
+      },
+      "status": "ok",
+      "validated": {
+        "context_assessment": {
+          "requested_information": [
+            "время открытия",
+            "время закрытия"
+          ],
+          "sufficient": false,
+          "relevant_context_indices": [
+            0
+          ],
+          "answer_is_refusal": false
+        },
+        "checks": {
+          "accuracy": {
+            "passed": true,
+            "evidence": []
+          },
+          "grounding": {
+            "passed": true,
+            "evidence": []
+          },
+          "completeness": {
+            "passed": true,
+            "evidence": []
+          },
+          "relevance": {
+            "passed": true,
+            "evidence": []
+          },
+          "conciseness": {
+            "passed": true,
+            "evidence": []
+          }
+        },
+        "result": {
+          "score": 1,
+          "tags": [],
+          "explanation": "Ответ содержит все необходимые сведения и соответствует вопросу."
+        }
+      },
+      "validation_errors": [],
+      "error_type": null,
+      "full_match": true,
+      "elapsed_seconds": 43.023835,
+      "trace": {
+        "response_model": "qwen2.5:3b",
+        "finish_reason": "stop",
+        "prompt_tokens": 809,
+        "completion_tokens": 212,
+        "total_tokens": 1021,
+        "cached_prompt_tokens": null,
+        "raw_content": "{\n  \"context_assessment\": {\n    \"requested_information\": [\n      \"время открытия\",\n      \"время закрытия\"\n    ],\n    \"sufficient\": false,\n    \"relevant_context_indices\": [0],\n    \"answer_is_refusal\": false\n  },\n  \"checks\": {\n    \"accuracy\": {\n      \"passed\": true,\n      \"evidence\": []\n    },\n    \"grounding\": {\n      \"passed\": true,\n      \"evidence\": []\n    },\n    \"completeness\": {\n      \"passed\": true,\n      \"evidence\": []\n    },\n    \"relevance\": {\n      \"passed\": true,\n      \"evidence\": []\n    },\n    \"conciseness\": {\n      \"passed\": true,\n      \"evidence\": []\n    }\n  },\n  \"result\": {\n    \"score\": 1,\n    \"tags\": [],\n    \"explanation\": \"Ответ содержит все необходимые сведения и соответствует вопросу.\"\n  }\n}",
+        "llm_elapsed_seconds": 43.010551
+      }
+    }
+  ],
+  "summary": {
+    "planned": 1,
+    "attempted": 1,
+    "valid": 1,
+    "failures": 0,
+    "full_matches": 1,
+    "full_match_all": 1.0
+  }
+}

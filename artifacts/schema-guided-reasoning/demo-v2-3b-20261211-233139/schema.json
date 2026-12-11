@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "ContextAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "requested_information": {
+          "description": "Кратко: какая информация запрошена в вопросе.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Requested Information",
+          "type": "array"
+        },
+        "sufficient": {
+          "description": "Достаточно ли фактического context для ответа.",
+          "title": "Sufficient",
+          "type": "boolean"
+        },
+        "relevant_context_indices": {
+          "description": "Индексы относящихся к вопросу чанков context.",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Relevant Context Indices",
+          "type": "array"
+        },
+        "answer_is_refusal": {
+          "title": "Answer Is Refusal",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "requested_information",
+        "sufficient",
+        "relevant_context_indices",
+        "answer_is_refusal"
+      ],
+      "title": "ContextAssessment",
+      "type": "object"
+    },
+    "CriteriaChecks": {
+      "additionalProperties": false,
+      "properties": {
+        "accuracy": {
+          "$ref": "#/$defs/CriterionCheck"
+        },
+        "grounding": {
+          "$ref": "#/$defs/CriterionCheck"
+        },
+        "completeness": {
+          "$ref": "#/$defs/CriterionCheck"
+        },
+        "relevance": {
+          "$ref": "#/$defs/CriterionCheck"
+        },
+        "conciseness": {
+          "$ref": "#/$defs/CriterionCheck"
+        }
+      },
+      "required": [
+        "accuracy",
+        "grounding",
+        "completeness",
+        "relevance",
+        "conciseness"
+      ],
+      "title": "CriteriaChecks",
+      "type": "object"
+    },
+    "CriterionCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "finding": {
+          "description": "Краткое конкретное наблюдение по критерию: что найдено при сравнении входных данных.",
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Finding",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "При passed=false нужна хотя бы одна дословная цитата.",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "passed": {
+          "description": "true: нарушение этого критерия не обнаружено.",
+          "title": "Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "finding",
+        "evidence",
+        "passed"
+      ],
+      "title": "CriterionCheck",
+      "type": "object"
+    },
+    "EvaluationResult": {
+      "additionalProperties": false,
+      "description": "структурированный результат оценки ответа",
+      "properties": {
+        "score": {
+          "description": "1 - ответ корректен; 0 - обнаружена ошибка.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "tags": {
+          "description": "Теги ошибок без повторов.",
+          "items": {
+            "enum": [
+              "wrong_chunks",
+              "not_full",
+              "hallucination",
+              "fact_distortion",
+              "verbose"
+            ],
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "explanation": {
+          "description": "Краткое обоснование оценки.",
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "tags",
+        "explanation"
+      ],
+      "title": "EvaluationResult",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "question",
+            "answer",
+            "context",
+            "reference_context"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "chunk_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Индекс чанка с нуля; null для question и answer.",
+          "title": "Chunk Index"
+        },
+        "quote": {
+          "description": "Короткая дословная цитата из указанного источника.",
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "chunk_index",
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "context_assessment": {
+      "$ref": "#/$defs/ContextAssessment"
+    },
+    "checks": {
+      "$ref": "#/$defs/CriteriaChecks"
+    },
+    "result": {
+      "$ref": "#/$defs/EvaluationResult"
+    }
+  },
+  "required": [
+    "context_assessment",
+    "checks",
+    "result"
+  ],
+  "title": "SGREvaluation",
+  "type": "object"
+}
