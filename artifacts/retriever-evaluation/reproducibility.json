@@ -1,0 +1,12 @@
+{
+  "baseline": "baseline/run.json",
+  "repeat": "repeat/run.json",
+  "checks": {
+    "metadata_equal": true,
+    "summary_equal": true,
+    "rows_equal": true,
+    "run_tsv_equal": true,
+    "per_query_csv_equal": true
+  },
+  "reproducible": true
+}

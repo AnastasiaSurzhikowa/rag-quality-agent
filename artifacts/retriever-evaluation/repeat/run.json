@@ -1,0 +1,1507 @@
+{
+  "evaluated_at_utc": "2026-12-19T21:55:25.566676+00:00",
+  "metadata": {
+    "algorithm": "BM25",
+    "python_version": "3.15.2",
+    "top_k": 3,
+    "bm25_parameters": {
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "document_count": 8,
+    "query_count": 50,
+    "judged_pairs": 400,
+    "precision_denominator": "k",
+    "ap_denominator": "min(k, relevant_count)",
+    "data_sha256": {
+      "corpus.json": "2ca6077c07cf970996c321d71e1c0b1f7f5bf83845cd10672afa059be68f2c23",
+      "queries.tsv": "33cca1b0641f733389bb2331b6b7bec400ed4cc7aabedbf215eaf1b26cb31e79",
+      "qrels.tsv": "0bef88b62156170eb4bda8863851192cbb2fdd489c4f233ca0e8ec5c3843b6ce"
+    },
+    "source_sha256": {
+      "app/retriever.py": "115abe09fe74f2e2b5ab94680a0b4d2f701a6b3d8d9f33feac38ae3d253b8d94",
+      "app/retrieval_metrics.py": "0cba66459061118a92c72a7df9c4ca52e8d77fc5a514cf00b8429df0431bafa1",
+      "app/evaluate_retriever.py": "86a5f7b886f05d9e59a778b87b22edee37d171d230c2bce26d21fa13bbdd62d2"
+    }
+  },
+  "summary": {
+    "precision_at_k": 0.3466666666666666,
+    "recall_at_k": 1.0,
+    "mrr_at_k": 0.86,
+    "map_at_k": 0.86
+  },
+  "rows": [
+    {
+      "query_id": "q001",
+      "question": "В какие часы библиотека «Маяк» открыта по будням?",
+      "relevant_doc_ids": [
+        "library_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "library_hours",
+          "rank": 1,
+          "score": 6.880839566255218
+        },
+        {
+          "doc_id": "library_registration",
+          "rank": 2,
+          "score": 3.0900507912969855
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 3,
+          "score": 2.0300445078406586
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q002",
+      "question": "Когда библиотека «Маяк» открывается и закрывается по субботам?",
+      "relevant_doc_ids": [
+        "library_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "library_hours",
+          "rank": 1,
+          "score": 4.629688151301051
+        },
+        {
+          "doc_id": "library_registration",
+          "rank": 2,
+          "score": 3.0900507912969855
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 3,
+          "score": 2.0300445078406586
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q003",
+      "question": "Работает ли библиотека «Маяк» в воскресенье?",
+      "relevant_doc_ids": [
+        "library_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "library_hours",
+          "rank": 1,
+          "score": 3.476515493750905
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 3.172288416126653
+        },
+        {
+          "doc_id": "library_registration",
+          "rank": 3,
+          "score": 3.0900507912969855
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q004",
+      "question": "«Маяк»: до которого часа можно почитать в субботу?",
+      "relevant_doc_ids": [
+        "library_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 2.5654498425182233
+        },
+        {
+          "doc_id": "library_hours",
+          "rank": 2,
+          "score": 1.9455989830166156
+        },
+        {
+          "doc_id": "library_registration",
+          "rank": 3,
+          "score": 1.5450253956484927
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q005",
+      "question": "Какой режим работы у библиотеки «Маяк» с понедельника по пятницу?",
+      "relevant_doc_ids": [
+        "library_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "library_hours",
+          "rank": 1,
+          "score": 2.8164632274016457
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 2,
+          "score": 1.8050161250009173
+        },
+        {
+          "doc_id": "museum_hours",
+          "rank": 3,
+          "score": 1.6498601685153684
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q006",
+      "question": "Можно ли посетить библиотеку «Маяк» в субботу в 17:00?",
+      "relevant_doc_ids": [
+        "library_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 3.025588320493523
+        },
+        {
+          "doc_id": "library_hours",
+          "rank": 2,
+          "score": 2.2339113556107844
+        },
+        {
+          "doc_id": "library_registration",
+          "rank": 3,
+          "score": 1.5450253956484927
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q007",
+      "question": "Какой документ нужен для регистрации в библиотеке «Маяк»?",
+      "relevant_doc_ids": [
+        "library_registration"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "library_registration",
+          "rank": 1,
+          "score": 7.412387799813472
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 1.849835706525963
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 3,
+          "score": 1.2854178612571472
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q008",
+      "question": "Сколько стоит читательский билет библиотеки «Маяк»?",
+      "relevant_doc_ids": [
+        "library_registration"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "library_registration",
+          "rank": 1,
+          "score": 5.251219295555229
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 2,
+          "score": 2.8066321199933126
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 3,
+          "score": 1.910846673195794
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q009",
+      "question": "Нужен ли паспорт для записи в библиотеку «Маяк»?",
+      "relevant_doc_ids": [
+        "library_registration"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "library_registration",
+          "rank": 1,
+          "score": 7.412387799813472
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 1.849835706525963
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 3,
+          "score": 1.2854178612571472
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q010",
+      "question": "Платное ли оформление читательского билета в библиотеке «Маяк»?",
+      "relevant_doc_ids": [
+        "library_registration"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 1.849835706525963
+        },
+        {
+          "doc_id": "library_registration",
+          "rank": 2,
+          "score": 1.5450253956484927
+        },
+        {
+          "doc_id": "library_hours",
+          "rank": 3,
+          "score": 1.0747347386315858
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q011",
+      "question": "Как записаться читателем в библиотеку «Маяк»?",
+      "relevant_doc_ids": [
+        "library_registration"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 1.849835706525963
+        },
+        {
+          "doc_id": "library_registration",
+          "rank": 2,
+          "score": 1.5450253956484927
+        },
+        {
+          "doc_id": "library_hours",
+          "rank": 3,
+          "score": 1.0747347386315858
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q012",
+      "question": "«Маяк»: что предъявить при оформлении читательского билета?",
+      "relevant_doc_ids": [
+        "library_registration"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_warranty",
+          "rank": 1,
+          "score": 1.7980316727376044
+        },
+        {
+          "doc_id": "library_registration",
+          "rank": 2,
+          "score": 1.5450253956484927
+        },
+        {
+          "doc_id": "library_hours",
+          "rank": 3,
+          "score": 1.0747347386315858
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q013",
+      "question": "В какие часы работает бассейн «Волна»?",
+      "relevant_doc_ids": [
+        "pool_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 5.817193835328034
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 2,
+          "score": 2.7233698568538323
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 3,
+          "score": 1.1275364453402
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q014",
+      "question": "До какого времени разрешен вход в бассейн «Волна»?",
+      "relevant_doc_ids": [
+        "pool_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 7.060190968245567
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 2,
+          "score": 2.7233698568538323
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 3,
+          "score": 0.9025080625004587
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q015",
+      "question": "Работает ли бассейн «Волна» по выходным?",
+      "relevant_doc_ids": [
+        "pool_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 3.967358128802071
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 2,
+          "score": 2.7233698568538323
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 3,
+          "score": 2.0300445078406586
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q016",
+      "question": "Можно ли впервые войти в бассейн «Волна» в 21:30?",
+      "relevant_doc_ids": [
+        "pool_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 6.344576832253306
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 2,
+          "score": 2.7233698568538323
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q017",
+      "question": "Во сколько утром открывается бассейн «Волна»?",
+      "relevant_doc_ids": [
+        "pool_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_price",
+          "rank": 1,
+          "score": 2.7233698568538323
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 2.644905419201381
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q018",
+      "question": "«Волна»: до которого часа пускают посетителей?",
+      "relevant_doc_ids": [
+        "pool_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 2.038066845592951
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 2,
+          "score": 1.3616849284269161
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 3,
+          "score": 0.9025080625004587
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q019",
+      "question": "Сколько стоит разовое посещение бассейна «Волна»?",
+      "relevant_doc_ids": [
+        "pool_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_price",
+          "rank": 1,
+          "score": 7.081958408881368
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 2,
+          "score": 1.4033160599966563
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 1.3224527096006904
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q020",
+      "question": "Какова стоимость абонемента на восемь посещений бассейна «Волна»?",
+      "relevant_doc_ids": [
+        "pool_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_price",
+          "rank": 1,
+          "score": 6.532796664112491
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 1.3224527096006904
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 3,
+          "score": 1.2854178612571472
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q021",
+      "question": "Какие цены на разовое посещение и абонемент у бассейна «Волна»?",
+      "relevant_doc_ids": [
+        "pool_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_price",
+          "rank": 1,
+          "score": 8.437510067741819
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 1.3224527096006904
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 3,
+          "score": 1.2854178612571472
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q022",
+      "question": "Бассейн «Волна»: что можно купить за 2400 рублей?",
+      "relevant_doc_ids": [
+        "pool_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_price",
+          "rank": 1,
+          "score": 6.538929933678956
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 2.644905419201381
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 3,
+          "score": 1.4033160599966563
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q023",
+      "question": "Есть ли в бассейне «Волна» абонемент на восемь посещений?",
+      "relevant_doc_ids": [
+        "pool_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_price",
+          "rank": 1,
+          "score": 8.437510067741819
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 3.172288416126653
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 3,
+          "score": 1.2854178612571472
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q024",
+      "question": "Сколько денег нужно заплатить за один визит в бассейн «Волна»?",
+      "relevant_doc_ids": [
+        "pool_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 4.4947411257273435
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 2,
+          "score": 2.7233698568538323
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 3,
+          "score": 1.7980316727376044
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q025",
+      "question": "В какие часы открыт музей «Орбита»?",
+      "relevant_doc_ids": [
+        "museum_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "museum_hours",
+          "rank": 1,
+          "score": 4.797986593835034
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 2,
+          "score": 2.8066321199933126
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 1.849835706525963
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q026",
+      "question": "Работает ли музей «Орбита» в понедельник?",
+      "relevant_doc_ids": [
+        "museum_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 3.172288416126653
+        },
+        {
+          "doc_id": "museum_hours",
+          "rank": 2,
+          "score": 3.048936487664629
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 3,
+          "score": 2.8066321199933126
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q027",
+      "question": "Во сколько закрывается музей «Орбита» в воскресенье?",
+      "relevant_doc_ids": [
+        "museum_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "museum_hours",
+          "rank": 1,
+          "score": 3.9708853907328834
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 2,
+          "score": 2.8066321199933126
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 1.849835706525963
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q028",
+      "question": "В какой день недели музей «Орбита» закрыт?",
+      "relevant_doc_ids": [
+        "museum_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "museum_hours",
+          "rank": 1,
+          "score": 4.797986593835034
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 2,
+          "score": 2.8066321199933126
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 1.849835706525963
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q029",
+      "question": "Когда начинается прием посетителей в музее «Орбита» во вторник?",
+      "relevant_doc_ids": [
+        "museum_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 1.849835706525963
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 2,
+          "score": 1.4033160599966563
+        },
+        {
+          "doc_id": "museum_hours",
+          "rank": 3,
+          "score": 1.2504008026076903
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.3333333333333333,
+        "ap_at_k": 0.3333333333333333
+      }
+    },
+    {
+      "query_id": "q030",
+      "question": "Можно ли посетить музей «Орбита» в понедельник днем?",
+      "relevant_doc_ids": [
+        "museum_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "museum_hours",
+          "rank": 1,
+          "score": 3.048936487664629
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 2,
+          "score": 2.8066321199933126
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 1.849835706525963
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q031",
+      "question": "Сколько стоит взрослый билет в музей «Орбита»?",
+      "relevant_doc_ids": [
+        "museum_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "museum_price",
+          "rank": 1,
+          "score": 7.576210919650482
+        },
+        {
+          "doc_id": "museum_hours",
+          "rank": 2,
+          "score": 3.048936487664629
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 3,
+          "score": 1.910846673195794
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q032",
+      "question": "Нужно ли покупать билет в музей «Орбита» ребенку шести лет?",
+      "relevant_doc_ids": [
+        "museum_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "museum_price",
+          "rank": 1,
+          "score": 6.172894859653825
+        },
+        {
+          "doc_id": "museum_hours",
+          "rank": 2,
+          "score": 3.048936487664629
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 1.849835706525963
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q033",
+      "question": "Для каких детей вход в музей «Орбита» бесплатный?",
+      "relevant_doc_ids": [
+        "museum_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 3.699671413051926
+        },
+        {
+          "doc_id": "museum_hours",
+          "rank": 2,
+          "score": 3.048936487664629
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 3,
+          "score": 2.8066321199933126
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.3333333333333333,
+        "ap_at_k": 0.3333333333333333
+      }
+    },
+    {
+      "query_id": "q034",
+      "question": "Музей «Орбита»: сколько заплатит взрослый посетитель?",
+      "relevant_doc_ids": [
+        "museum_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "museum_price",
+          "rank": 1,
+          "score": 4.769578799657169
+        },
+        {
+          "doc_id": "museum_hours",
+          "rank": 2,
+          "score": 3.048936487664629
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q035",
+      "question": "Бесплатно ли проходят в музей «Орбита» дети младше семи лет?",
+      "relevant_doc_ids": [
+        "museum_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "museum_price",
+          "rank": 1,
+          "score": 14.024681578309252
+        },
+        {
+          "doc_id": "museum_hours",
+          "rank": 2,
+          "score": 3.048936487664629
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 1.849835706525963
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q036",
+      "question": "Каковы условия бесплатного посещения музея «Орбита» детьми?",
+      "relevant_doc_ids": [
+        "museum_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "museum_price",
+          "rank": 1,
+          "score": 1.4033160599966563
+        },
+        {
+          "doc_id": "museum_hours",
+          "rank": 2,
+          "score": 1.2504008026076903
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q037",
+      "question": "В какие часы мастерская «Контакт» работает по будням?",
+      "relevant_doc_ids": [
+        "repair_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_hours",
+          "rank": 1,
+          "score": 5.412653843861259
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 2,
+          "score": 3.266409322609455
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 3.172288416126653
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q038",
+      "question": "Когда открыта мастерская «Контакт» по субботам?",
+      "relevant_doc_ids": [
+        "repair_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_hours",
+          "rank": 1,
+          "score": 4.285117398521058
+        },
+        {
+          "doc_id": "library_hours",
+          "rank": 2,
+          "score": 4.196750397970783
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 3,
+          "score": 3.266409322609455
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q039",
+      "question": "Работает ли мастерская «Контакт» в воскресенье?",
+      "relevant_doc_ids": [
+        "repair_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_hours",
+          "rank": 1,
+          "score": 4.213967558746425
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 3.172288416126653
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 3,
+          "score": 2.5708357225142944
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q040",
+      "question": "Во сколько закрывается мастерская «Контакт» в субботу?",
+      "relevant_doc_ids": [
+        "repair_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_warranty",
+          "rank": 1,
+          "score": 2.5708357225142944
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 2,
+          "score": 2.2550728906804
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 1.849835706525963
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q041",
+      "question": "Можно ли обратиться в мастерскую «Контакт» в субботу в 16:00?",
+      "relevant_doc_ids": [
+        "repair_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 3.025588320493523
+        },
+        {
+          "doc_id": "library_hours",
+          "rank": 2,
+          "score": 2.662506513112006
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 3,
+          "score": 2.3144086708883393
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.3333333333333333,
+        "ap_at_k": 0.3333333333333333
+      }
+    },
+    {
+      "query_id": "q042",
+      "question": "До какого времени мастерская «Контакт» принимает клиентов в пятницу?",
+      "relevant_doc_ids": [
+        "repair_hours"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_hours",
+          "rank": 1,
+          "score": 3.1575809531808585
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 2,
+          "score": 2.5708357225142944
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 2.5654498425182233
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q043",
+      "question": "Какой срок гарантии на ремонт в мастерской «Контакт»?",
+      "relevant_doc_ids": [
+        "repair_warranty"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_warranty",
+          "rank": 1,
+          "score": 6.166899067989503
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 1.849835706525963
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 3,
+          "score": 1.3616849284269161
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q044",
+      "question": "Что нужно предъявить для обращения по гарантии в мастерскую «Контакт»?",
+      "relevant_doc_ids": [
+        "repair_warranty"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_warranty",
+          "rank": 1,
+          "score": 10.458536013559872
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 2,
+          "score": 2.0300445078406586
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 3,
+          "score": 1.849835706525963
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q045",
+      "question": "Нужна ли квитанция при гарантийном обращении в мастерскую «Контакт»?",
+      "relevant_doc_ids": [
+        "repair_warranty"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_hours",
+          "rank": 1,
+          "score": 1.849835706525963
+        },
+        {
+          "doc_id": "repair_warranty",
+          "rank": 2,
+          "score": 1.2854178612571472
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 3,
+          "score": 1.1275364453402
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 0.5,
+        "ap_at_k": 0.5
+      }
+    },
+    {
+      "query_id": "q046",
+      "question": "Мастерская «Контакт»: действует ли гарантия через 60 дней после ремонта?",
+      "relevant_doc_ids": [
+        "repair_warranty"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_warranty",
+          "rank": 1,
+          "score": 4.368867395251899
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 2,
+          "score": 2.2550728906804
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q047",
+      "question": "Какие условия гарантийного обращения установлены мастерской «Контакт»?",
+      "relevant_doc_ids": [
+        "repair_warranty"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_warranty",
+          "rank": 1,
+          "score": 3.0834495339947514
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 2,
+          "score": 1.1275364453402
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q048",
+      "question": "На сколько дней мастерская «Контакт» предоставляет гарантию?",
+      "relevant_doc_ids": [
+        "repair_warranty"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "repair_warranty",
+          "rank": 1,
+          "score": 9.250348601984255
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 2,
+          "score": 2.2550728906804
+        },
+        {
+          "doc_id": "pool_price",
+          "rank": 3,
+          "score": 1.3616849284269161
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q049",
+      "question": "Во сколько библиотека «Маяк» открыта по субботам и какой документ нужен для регистрации?",
+      "relevant_doc_ids": [
+        "library_hours",
+        "library_registration"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "library_registration",
+          "rank": 1,
+          "score": 8.957413195461964
+        },
+        {
+          "doc_id": "library_hours",
+          "rank": 2,
+          "score": 6.880839566255218
+        },
+        {
+          "doc_id": "repair_hours",
+          "rank": 3,
+          "score": 2.0300445078406586
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    },
+    {
+      "query_id": "q050",
+      "question": "До какого времени разрешен вход в бассейн «Волна» и сколько стоит разовое посещение?",
+      "relevant_doc_ids": [
+        "pool_hours",
+        "pool_price"
+      ],
+      "retrieved": [
+        {
+          "doc_id": "pool_price",
+          "rank": 1,
+          "score": 8.443643337308284
+        },
+        {
+          "doc_id": "pool_hours",
+          "rank": 2,
+          "score": 7.060190968245567
+        },
+        {
+          "doc_id": "museum_price",
+          "rank": 3,
+          "score": 1.4033160599966563
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "rr_at_k": 1.0,
+        "ap_at_k": 1.0
+      }
+    }
+  ]
+}
