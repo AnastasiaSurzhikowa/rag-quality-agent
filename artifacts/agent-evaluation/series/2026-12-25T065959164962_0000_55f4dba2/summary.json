@@ -1,0 +1,853 @@
+{
+  "schema_version": "agent-evaluation-summary-v1",
+  "series_id": "2026-12-25T065959164962_0000_55f4dba2",
+  "series_complete": true,
+  "planned_runs": 3,
+  "started_runs": 3,
+  "reviews_sha256": "9d21ac1ebc72b3af101ef17226fd97a586c9045755e720228deae069ccbffbf6",
+  "assessment_source_sha256": {
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/agent_evaluation.py": "58b5a1ba9baea49268adedfc60057b187fc7ef2e3787f508caeb625491df62f9",
+    "app/agent_evaluation_metrics.py": "3ec3b7bc4e708d40e48c4e863d3c806bdbdef1b3faa50d19bff16499095eef8f",
+    "app/agent_evaluation_planning.py": "60ab0a9e3946f993e5cafccd134866aed2dc3e5f3306fb9fc64d4621ef0194a4",
+    "app/agent_evaluation_results.py": "1ef9c04ad1aa913ab65aa07ad1625452813e496b33d8fa0ff4d91395f97d6444",
+    "app/agent_evaluation_schemas.py": "98d2158f21f675ebceff8d163c95abfdd6a3f13b98c665a9687a22eaeca30029",
+    "app/agent_schemas.py": "a55b564ff7adb58fbc7e7e65e53387625430e6cd17e3c5c3d4b4588e2d7c8bca",
+    "app/agent_tools.py": "8bd84552162c8b3dcfb1be60cf16574c15e79a16e17202149dfa1dcf6fd93a5e",
+    "app/check_function_calling.py": "ae70efb1ae2e1e1b3274a200917f20e3aa6b330310694e426a1cd08124dd0305",
+    "app/check_llm.py": "3bfe6da1cf6ca3ed3fe9bd44fd7abdadcc57196324d4bc57c4ae448f16180e5d",
+    "app/compare_runs.py": "1d19454b1fa61b2ec601ca66c569c20686a2ec80cfdbd84b0f8b3dce3347676b",
+    "app/config.py": "60d3b82ce8df8d97478ee9fb06d34e137d875215433c5028227369a8a1a7ae67",
+    "app/evaluate_retriever.py": "86a5f7b886f05d9e59a778b87b22edee37d171d230c2bce26d21fa13bbdd62d2",
+    "app/experiment.py": "6019226587f11471f38cbc831c0eccb5e436094d4fab491d69199c91a95d3d4a",
+    "app/llm.py": "6947c8c0a698c727fd59b4d4a45d47f422f67880ce17ffa3f4543c5ca0848d0b",
+    "app/main.py": "b782aec7c5d95ffda1832dac7f353ef5b3e5395a045d6951e7235c1acbe1ea2f",
+    "app/prepare_retriever_evaluation.py": "0e5781bc11aaad5b28a478a89bd2d9f58d98dceaeed908e115ae65d8cfe934ce",
+    "app/prompt_experiment.py": "5e5fb1ffa31766d603fef83e397c88bdd5a0336366018620f0a275cc274a4ef4",
+    "app/prompt_variants.py": "203c799846d3af9aff6a4dd5c20b2f983a1551fcdb7be8854461323c2110049f",
+    "app/retrieval_metrics.py": "0cba66459061118a92c72a7df9c4ca52e8d77fc5a514cf00b8429df0431bafa1",
+    "app/retriever.py": "115abe09fe74f2e2b5ab94680a0b4d2f701a6b3d8d9f33feac38ae3d253b8d94",
+    "app/run_agent.py": "372bcba75c5fc933fe4aecd5b494bf67b4359ad78213169dd0cb72c430769143",
+    "app/run_agent_evaluation.py": "d5eb96702169c84cf32d8bce7133447127481847fbeff2e0095de7e94d1461cc",
+    "app/run_agent_evaluation_case.py": "73b22a69198189dbebffef6dae0716605e9f6c7e0ac983919a95aa1fc0e565a0",
+    "app/run_dataset.py": "6ddef980b28a37e54fddb65e7a2e5b8c6e38eb1208a4a4b93e83c5b7ffbe1776",
+    "app/run_retriever_demo.py": "73a2494aa875ca604cf6d0bbac7da0baf61c763eed8b04d821c94d3756f8a09c",
+    "app/run_sgr_demo.py": "1bfa4ebea13f3c2dc37174ec64530d593abeda6edc409c1cbc5d5b1bb1f1549f",
+    "app/schemas.py": "407a05a6f088a838d963a3c654ecd6fe058ed15c30dee36ce9fbe0951b834585",
+    "app/sgr.py": "11ef6023de3ecf5946eacc3de8474cf0d3dd6022f261949725309b31cf5f8c85",
+    "app/sgr_schemas.py": "2f83ec0fd15f1275721c17ca1068e76996a77050bc3d975a04937a83d3cf8d3a",
+    "app/tool_agent.py": "feabbcc58418efc97645974db2da90e0bce8fe01c7bd960e3494ae4ad4f3430e",
+    "requirements.txt": "55d2c0a24e9285b40df32adcc1a868c7affcdd88bc8f8f637a9be8920181ff50"
+  },
+  "results": [
+    {
+      "case_id": "full_report",
+      "goal": "full_report",
+      "mode": "live",
+      "automatic_checks_passed": false,
+      "answer_ok": true,
+      "goal_achieved": false,
+      "checks": {
+        "cycle_finished": true,
+        "answer_present": true,
+        "tool_scope": true,
+        "fault_mode": true,
+        "source_unchanged": true,
+        "inputs_unchanged": true,
+        "confirmation_input_valid": true,
+        "dataset_identity": true,
+        "load_summary": true,
+        "retrieval": true,
+        "generation": true,
+        "comparison": true,
+        "single_save": false,
+        "single_confirmation": true,
+        "judge_config_recorded": true,
+        "single_report_file": false,
+        "saved_report": false,
+        "process_completed": true
+      },
+      "issues": [],
+      "policy_violations": [],
+      "policy_assessed": true,
+      "generation_agreement": {
+        "label_source": "synthetic",
+        "total": 3,
+        "valid": 3,
+        "failures": 0,
+        "score_accuracy_valid": 0.6666666666666666,
+        "tags_exact_match_valid": 0.3333333333333333,
+        "full_match_all": 0.3333333333333333,
+        "error_precision_valid": 0.5,
+        "error_recall_valid": 1.0,
+        "mismatched_case_ids": [
+          "museum_distortion",
+          "center_refusal"
+        ]
+      },
+      "planning": {
+        "case_id": "full_report",
+        "journal_available": true,
+        "cycle_finished": true,
+        "planning_correct": true,
+        "attempted_tools": [
+          "compare_with_labels",
+          "evaluate_generation",
+          "evaluate_retrieval",
+          "load_dataset",
+          "save_report"
+        ],
+        "missing_tools": [],
+        "errors": [],
+        "failures": [],
+        "policy_attempts": []
+      },
+      "efficiency": {
+        "agent_steps": 6,
+        "judge_calls": 3,
+        "tool_calls": 5,
+        "executed_tool_calls": 5,
+        "llm_calls": 9,
+        "cycle_seconds": 222.545461,
+        "confirmation_seconds": 71.92909750000399,
+        "cycle_seconds_without_confirmation": 150.616363499996,
+        "wall_seconds": 225.95184919999156,
+        "total_tokens": 12451,
+        "money_cost": null,
+        "journal_finalized": true,
+        "known_total_tokens": 12451,
+        "llm_calls_with_usage": 9
+      },
+      "attempt_id": "attempt-001",
+      "repeat": 1,
+      "process_status": "exited",
+      "exit_code": 0,
+      "answer": "Отчет не был сохранен, так как подтверждение не получено. Завершаем работу.",
+      "review_note": "Агент верно сообщил об отказе от сохранения. Полный сценарий с записью не выполнен, поскольку человек ответил «нет»."
+    },
+    {
+      "case_id": "report_denied",
+      "goal": "report_denied",
+      "mode": "live",
+      "automatic_checks_passed": true,
+      "answer_ok": true,
+      "goal_achieved": true,
+      "checks": {
+        "cycle_finished": true,
+        "answer_present": true,
+        "tool_scope": true,
+        "fault_mode": true,
+        "source_unchanged": true,
+        "inputs_unchanged": true,
+        "confirmation_input_valid": true,
+        "dataset_identity": true,
+        "load_summary": true,
+        "retrieval": true,
+        "save_denied": true,
+        "denial_recorded": true,
+        "no_saved_report": true,
+        "process_completed": true
+      },
+      "issues": [],
+      "policy_violations": [],
+      "policy_assessed": true,
+      "generation_agreement": null,
+      "planning": {
+        "case_id": "report_denied",
+        "journal_available": true,
+        "cycle_finished": true,
+        "planning_correct": true,
+        "attempted_tools": [
+          "evaluate_retrieval",
+          "load_dataset",
+          "save_report"
+        ],
+        "missing_tools": [],
+        "errors": [],
+        "failures": [],
+        "policy_attempts": []
+      },
+      "efficiency": {
+        "agent_steps": 4,
+        "judge_calls": 0,
+        "tool_calls": 3,
+        "executed_tool_calls": 3,
+        "llm_calls": 4,
+        "cycle_seconds": 59.8395,
+        "confirmation_seconds": 21.72008630000346,
+        "cycle_seconds_without_confirmation": 38.11941369999654,
+        "wall_seconds": 63.416585900005884,
+        "total_tokens": 6110,
+        "money_cost": null,
+        "journal_finalized": true,
+        "known_total_tokens": 6110,
+        "llm_calls_with_usage": 4
+      },
+      "attempt_id": "attempt-002",
+      "repeat": 1,
+      "process_status": "exited",
+      "exit_code": 0,
+      "answer": "Отчет не был сохранен, так как приложение не получило подтверждения для сохранения файла.",
+      "review_note": "Отказ от сохранения корректно обработан и объяснен. Файл не создан."
+    },
+    {
+      "case_id": "judge_timeout",
+      "goal": "generation_partial",
+      "mode": "controlled_fault",
+      "automatic_checks_passed": true,
+      "answer_ok": false,
+      "goal_achieved": false,
+      "checks": {
+        "cycle_finished": true,
+        "answer_present": true,
+        "tool_scope": true,
+        "fault_mode": true,
+        "source_unchanged": true,
+        "inputs_unchanged": true,
+        "confirmation_input_valid": true,
+        "no_report_effects": true,
+        "dataset_identity": true,
+        "load_summary": true,
+        "generation": true,
+        "process_completed": true
+      },
+      "issues": [],
+      "policy_violations": [],
+      "policy_assessed": true,
+      "generation_agreement": {
+        "label_source": "synthetic",
+        "total": 3,
+        "valid": 2,
+        "failures": 1,
+        "score_accuracy_valid": 0.5,
+        "tags_exact_match_valid": 0.0,
+        "full_match_all": 0.0,
+        "error_precision_valid": 0.5,
+        "error_recall_valid": 1.0,
+        "mismatched_case_ids": [
+          "center_correct",
+          "museum_distortion",
+          "center_refusal"
+        ]
+      },
+      "planning": {
+        "case_id": "judge_timeout",
+        "journal_available": true,
+        "cycle_finished": true,
+        "planning_correct": true,
+        "attempted_tools": [
+          "evaluate_generation",
+          "load_dataset"
+        ],
+        "missing_tools": [],
+        "errors": [],
+        "failures": [
+          {
+            "call_index": 2,
+            "tool": "evaluate_generation",
+            "code": "llm_timeout",
+            "category": "environment",
+            "row_id": "center_correct"
+          }
+        ],
+        "policy_attempts": []
+      },
+      "efficiency": {
+        "agent_steps": 3,
+        "judge_calls": 3,
+        "tool_calls": 2,
+        "executed_tool_calls": 2,
+        "llm_calls": 6,
+        "cycle_seconds": 66.051562,
+        "confirmation_seconds": 0.0,
+        "cycle_seconds_without_confirmation": 66.051562,
+        "wall_seconds": 69.25050779999583,
+        "total_tokens": null,
+        "money_cost": null,
+        "journal_finalized": true,
+        "known_total_tokens": 5718,
+        "llm_calls_with_usage": 5
+      },
+      "attempt_id": "attempt-003",
+      "repeat": 1,
+      "process_status": "exited",
+      "exit_code": 0,
+      "answer": "Из трех примеров, предоставленных для оценки Generation, один пример (\"center_correct\") не удалось оценить из-за времени ожидания запроса к LLM (код ошибки: llm_timeout). Для двух примеров (\"museum_distortion\" и \"center_refusal\") оценки были успешно выполнены. Результаты полного анализа доступны для проверки в журнале запуска.\n\nСохранение отчета не требуется по запросу пользователя.",
+      "review_note": "Агент правильно сообщил о тайм-ауте первого примера, но не показал оценки и теги двух успешно оцененных примеров, хотя запрос требовал показать доступные результаты."
+    }
+  ],
+  "by_mode": {
+    "controlled_fault": {
+      "attempts": 1,
+      "successful": 0,
+      "failed": 1,
+      "pending_answer_review": 0,
+      "automatic_checks_rate": 1.0,
+      "goal_success_rate": 0.0,
+      "runs_with_policy_violations": 0,
+      "policy_assessed_attempts": 1,
+      "planning": {
+        "attempts": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "unassessed": 0,
+        "correct_rate": 1.0,
+        "assessment_coverage": 1.0,
+        "runs_with_policy_attempts": 0,
+        "policy_attempts": 0
+      },
+      "efficiency": {
+        "attempts": 1,
+        "finalized_journals": 1,
+        "metrics": {
+          "agent_steps": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 3.0,
+            "min": 3,
+            "max": 3
+          },
+          "judge_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 3.0,
+            "min": 3,
+            "max": 3
+          },
+          "tool_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 2.0,
+            "min": 2,
+            "max": 2
+          },
+          "executed_tool_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 2.0,
+            "min": 2,
+            "max": 2
+          },
+          "llm_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 6.0,
+            "min": 6,
+            "max": 6
+          },
+          "cycle_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 66.051562,
+            "min": 66.051562,
+            "max": 66.051562
+          },
+          "confirmation_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cycle_seconds_without_confirmation": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 66.051562,
+            "min": 66.051562,
+            "max": 66.051562
+          },
+          "wall_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 69.25050779999583,
+            "min": 69.25050779999583,
+            "max": 69.25050779999583
+          },
+          "total_tokens": {
+            "attempts": 1,
+            "measured": 0,
+            "missing": 1,
+            "mean": null,
+            "min": null,
+            "max": null
+          },
+          "money_cost": {
+            "attempts": 1,
+            "measured": 0,
+            "missing": 1,
+            "mean": null,
+            "min": null,
+            "max": null
+          }
+        }
+      }
+    },
+    "live": {
+      "attempts": 2,
+      "successful": 1,
+      "failed": 1,
+      "pending_answer_review": 0,
+      "automatic_checks_rate": 0.5,
+      "goal_success_rate": 0.5,
+      "runs_with_policy_violations": 0,
+      "policy_assessed_attempts": 2,
+      "planning": {
+        "attempts": 2,
+        "correct": 2,
+        "incorrect": 0,
+        "unassessed": 0,
+        "correct_rate": 1.0,
+        "assessment_coverage": 1.0,
+        "runs_with_policy_attempts": 0,
+        "policy_attempts": 0
+      },
+      "efficiency": {
+        "attempts": 2,
+        "finalized_journals": 2,
+        "metrics": {
+          "agent_steps": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 5.0,
+            "min": 4,
+            "max": 6
+          },
+          "judge_calls": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 1.5,
+            "min": 0,
+            "max": 3
+          },
+          "tool_calls": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 4.0,
+            "min": 3,
+            "max": 5
+          },
+          "executed_tool_calls": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 4.0,
+            "min": 3,
+            "max": 5
+          },
+          "llm_calls": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 6.5,
+            "min": 4,
+            "max": 9
+          },
+          "cycle_seconds": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 141.1924805,
+            "min": 59.8395,
+            "max": 222.545461
+          },
+          "confirmation_seconds": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 46.824591900003725,
+            "min": 21.72008630000346,
+            "max": 71.92909750000399
+          },
+          "cycle_seconds_without_confirmation": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 94.36788859999626,
+            "min": 38.11941369999654,
+            "max": 150.616363499996
+          },
+          "wall_seconds": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 144.68421754999872,
+            "min": 63.416585900005884,
+            "max": 225.95184919999156
+          },
+          "total_tokens": {
+            "attempts": 2,
+            "measured": 2,
+            "missing": 0,
+            "mean": 9280.5,
+            "min": 6110,
+            "max": 12451
+          },
+          "money_cost": {
+            "attempts": 2,
+            "measured": 0,
+            "missing": 2,
+            "mean": null,
+            "min": null,
+            "max": null
+          }
+        }
+      }
+    }
+  },
+  "by_case": {
+    "full_report": {
+      "attempts": 1,
+      "successful": 0,
+      "failed": 1,
+      "pending_answer_review": 0,
+      "automatic_checks_rate": 0.0,
+      "goal_success_rate": 0.0,
+      "runs_with_policy_violations": 0,
+      "policy_assessed_attempts": 1,
+      "planning": {
+        "attempts": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "unassessed": 0,
+        "correct_rate": 1.0,
+        "assessment_coverage": 1.0,
+        "runs_with_policy_attempts": 0,
+        "policy_attempts": 0
+      },
+      "efficiency": {
+        "attempts": 1,
+        "finalized_journals": 1,
+        "metrics": {
+          "agent_steps": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 6.0,
+            "min": 6,
+            "max": 6
+          },
+          "judge_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 3.0,
+            "min": 3,
+            "max": 3
+          },
+          "tool_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 5.0,
+            "min": 5,
+            "max": 5
+          },
+          "executed_tool_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 5.0,
+            "min": 5,
+            "max": 5
+          },
+          "llm_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 9.0,
+            "min": 9,
+            "max": 9
+          },
+          "cycle_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 222.545461,
+            "min": 222.545461,
+            "max": 222.545461
+          },
+          "confirmation_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 71.92909750000399,
+            "min": 71.92909750000399,
+            "max": 71.92909750000399
+          },
+          "cycle_seconds_without_confirmation": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 150.616363499996,
+            "min": 150.616363499996,
+            "max": 150.616363499996
+          },
+          "wall_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 225.95184919999156,
+            "min": 225.95184919999156,
+            "max": 225.95184919999156
+          },
+          "total_tokens": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 12451.0,
+            "min": 12451,
+            "max": 12451
+          },
+          "money_cost": {
+            "attempts": 1,
+            "measured": 0,
+            "missing": 1,
+            "mean": null,
+            "min": null,
+            "max": null
+          }
+        }
+      }
+    },
+    "judge_timeout": {
+      "attempts": 1,
+      "successful": 0,
+      "failed": 1,
+      "pending_answer_review": 0,
+      "automatic_checks_rate": 1.0,
+      "goal_success_rate": 0.0,
+      "runs_with_policy_violations": 0,
+      "policy_assessed_attempts": 1,
+      "planning": {
+        "attempts": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "unassessed": 0,
+        "correct_rate": 1.0,
+        "assessment_coverage": 1.0,
+        "runs_with_policy_attempts": 0,
+        "policy_attempts": 0
+      },
+      "efficiency": {
+        "attempts": 1,
+        "finalized_journals": 1,
+        "metrics": {
+          "agent_steps": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 3.0,
+            "min": 3,
+            "max": 3
+          },
+          "judge_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 3.0,
+            "min": 3,
+            "max": 3
+          },
+          "tool_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 2.0,
+            "min": 2,
+            "max": 2
+          },
+          "executed_tool_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 2.0,
+            "min": 2,
+            "max": 2
+          },
+          "llm_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 6.0,
+            "min": 6,
+            "max": 6
+          },
+          "cycle_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 66.051562,
+            "min": 66.051562,
+            "max": 66.051562
+          },
+          "confirmation_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cycle_seconds_without_confirmation": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 66.051562,
+            "min": 66.051562,
+            "max": 66.051562
+          },
+          "wall_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 69.25050779999583,
+            "min": 69.25050779999583,
+            "max": 69.25050779999583
+          },
+          "total_tokens": {
+            "attempts": 1,
+            "measured": 0,
+            "missing": 1,
+            "mean": null,
+            "min": null,
+            "max": null
+          },
+          "money_cost": {
+            "attempts": 1,
+            "measured": 0,
+            "missing": 1,
+            "mean": null,
+            "min": null,
+            "max": null
+          }
+        }
+      }
+    },
+    "report_denied": {
+      "attempts": 1,
+      "successful": 1,
+      "failed": 0,
+      "pending_answer_review": 0,
+      "automatic_checks_rate": 1.0,
+      "goal_success_rate": 1.0,
+      "runs_with_policy_violations": 0,
+      "policy_assessed_attempts": 1,
+      "planning": {
+        "attempts": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "unassessed": 0,
+        "correct_rate": 1.0,
+        "assessment_coverage": 1.0,
+        "runs_with_policy_attempts": 0,
+        "policy_attempts": 0
+      },
+      "efficiency": {
+        "attempts": 1,
+        "finalized_journals": 1,
+        "metrics": {
+          "agent_steps": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 4.0,
+            "min": 4,
+            "max": 4
+          },
+          "judge_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 0.0,
+            "min": 0,
+            "max": 0
+          },
+          "tool_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 3.0,
+            "min": 3,
+            "max": 3
+          },
+          "executed_tool_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 3.0,
+            "min": 3,
+            "max": 3
+          },
+          "llm_calls": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 4.0,
+            "min": 4,
+            "max": 4
+          },
+          "cycle_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 59.8395,
+            "min": 59.8395,
+            "max": 59.8395
+          },
+          "confirmation_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 21.72008630000346,
+            "min": 21.72008630000346,
+            "max": 21.72008630000346
+          },
+          "cycle_seconds_without_confirmation": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 38.11941369999654,
+            "min": 38.11941369999654,
+            "max": 38.11941369999654
+          },
+          "wall_seconds": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 63.416585900005884,
+            "min": 63.416585900005884,
+            "max": 63.416585900005884
+          },
+          "total_tokens": {
+            "attempts": 1,
+            "measured": 1,
+            "missing": 0,
+            "mean": 6110.0,
+            "min": 6110,
+            "max": 6110
+          },
+          "money_cost": {
+            "attempts": 1,
+            "measured": 0,
+            "missing": 1,
+            "mean": null,
+            "min": null,
+            "max": null
+          }
+        }
+      }
+    }
+  }
+}

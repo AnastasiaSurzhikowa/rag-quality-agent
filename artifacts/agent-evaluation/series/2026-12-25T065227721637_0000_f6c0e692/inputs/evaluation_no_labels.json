@@ -1,0 +1,62 @@
+{
+  "schema_version": "agent-tools-v1",
+  "dataset_id": "evaluation_no_labels",
+  "label_source": "none",
+  "documents": [
+    {
+      "doc_id": "center_hours",
+      "text": "Информационный центр «Спектр» работает по воскресеньям с 10:00 до 15:00."
+    },
+    {
+      "doc_id": "museum_price",
+      "text": "Билет в музей «Орбита» стоит 320 рублей."
+    }
+  ],
+  "cases": [
+    {
+      "id": "center_correct",
+      "question": "В какие часы информационный центр «Спектр» работает по воскресеньям?",
+      "answer": "По воскресеньям центр работает с 10:00 до 15:00.",
+      "retrieved_doc_ids": [
+        "center_hours",
+        "museum_price"
+      ],
+      "reference_doc_ids": [
+        "center_hours"
+      ],
+      "relevant_doc_ids": [
+        "center_hours"
+      ],
+      "expected": null
+    },
+    {
+      "id": "museum_distortion",
+      "question": "Сколько стоит билет в музей «Орбита»?",
+      "answer": "Билет стоит 500 рублей.",
+      "retrieved_doc_ids": [
+        "center_hours",
+        "museum_price"
+      ],
+      "reference_doc_ids": [
+        "museum_price"
+      ],
+      "relevant_doc_ids": [
+        "museum_price"
+      ],
+      "expected": null
+    },
+    {
+      "id": "center_refusal",
+      "question": "В какие часы информационный центр «Спектр» работает по воскресеньям?",
+      "answer": "В найденных материалах нет информации о времени работы центра.",
+      "retrieved_doc_ids": [],
+      "reference_doc_ids": [
+        "center_hours"
+      ],
+      "relevant_doc_ids": [
+        "center_hours"
+      ],
+      "expected": null
+    }
+  ]
+}

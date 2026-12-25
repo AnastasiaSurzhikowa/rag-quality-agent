@@ -1,0 +1,134 @@
+{
+  "schema_version": "agent-tools-report-v1",
+  "created_at_utc": "2026-12-25T06:53:51.333970+00:00",
+  "data_id": "data_7194a6c3f84e44ceb27af9aa6495b1bf",
+  "source_sha256": "e117329b052767462708ae13468c0b52bbcdafd5527dc5ba2d0c3372f8ab3b13",
+  "dataset": {
+    "schema_version": "agent-tools-v1",
+    "dataset_id": "evaluation",
+    "label_source": "synthetic",
+    "documents": [
+      {
+        "doc_id": "center_hours",
+        "text": "Информационный центр «Спектр» работает по воскресеньям с 10:00 до 15:00."
+      },
+      {
+        "doc_id": "museum_price",
+        "text": "Билет в музей «Орбита» стоит 320 рублей."
+      }
+    ],
+    "cases": [
+      {
+        "id": "center_correct",
+        "question": "В какие часы информационный центр «Спектр» работает по воскресеньям?",
+        "answer": "По воскресеньям центр работает с 10:00 до 15:00.",
+        "retrieved_doc_ids": [
+          "center_hours",
+          "museum_price"
+        ],
+        "reference_doc_ids": [
+          "center_hours"
+        ],
+        "relevant_doc_ids": [
+          "center_hours"
+        ],
+        "expected": {
+          "score": 1,
+          "tags": []
+        }
+      },
+      {
+        "id": "museum_distortion",
+        "question": "Сколько стоит билет в музей «Орбита»?",
+        "answer": "Билет стоит 500 рублей.",
+        "retrieved_doc_ids": [
+          "center_hours",
+          "museum_price"
+        ],
+        "reference_doc_ids": [
+          "museum_price"
+        ],
+        "relevant_doc_ids": [
+          "museum_price"
+        ],
+        "expected": {
+          "score": 0,
+          "tags": [
+            "fact_distortion"
+          ]
+        }
+      },
+      {
+        "id": "center_refusal",
+        "question": "В какие часы информационный центр «Спектр» работает по воскресеньям?",
+        "answer": "В найденных материалах нет информации о времени работы центра.",
+        "retrieved_doc_ids": [],
+        "reference_doc_ids": [
+          "center_hours"
+        ],
+        "relevant_doc_ids": [
+          "center_hours"
+        ],
+        "expected": {
+          "score": 1,
+          "tags": []
+        }
+      }
+    ]
+  },
+  "judge_config": {
+    "model": "qwen2.5:3b",
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "timeout_seconds": 120.0,
+    "prompt_sha256": "f171ab4267317eeb7a020a37d48b86065829c7bd068e304811c61074ef11b29d"
+  },
+  "results": {
+    "retrieval": {
+      "3": {
+        "status": "ok",
+        "data_id": "data_7194a6c3f84e44ceb27af9aa6495b1bf",
+        "k": 3,
+        "rows": [
+          {
+            "id": "center_correct",
+            "metrics": {
+              "precision_at_k": 0.3333333333333333,
+              "recall_at_k": 1.0,
+              "rr_at_k": 1.0,
+              "ap_at_k": 1.0
+            }
+          },
+          {
+            "id": "museum_distortion",
+            "metrics": {
+              "precision_at_k": 0.3333333333333333,
+              "recall_at_k": 1.0,
+              "rr_at_k": 0.5,
+              "ap_at_k": 0.5
+            }
+          },
+          {
+            "id": "center_refusal",
+            "metrics": {
+              "precision_at_k": 0.0,
+              "recall_at_k": 0.0,
+              "rr_at_k": 0.0,
+              "ap_at_k": 0.0
+            }
+          }
+        ],
+        "summary": {
+          "precision_at_k": 0.2222222222222222,
+          "recall_at_k": 0.6666666666666666,
+          "mrr_at_k": 0.5,
+          "map_at_k": 0.5
+        },
+        "skipped_case_ids": []
+      }
+    },
+    "generation": null,
+    "comparison": null
+  },
+  "generation_log": []
+}

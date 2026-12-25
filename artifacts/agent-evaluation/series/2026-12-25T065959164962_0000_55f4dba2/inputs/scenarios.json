@@ -1,0 +1,90 @@
+{
+  "schema_version": "agent-evaluation-v1",
+  "suite_id": "rag-quality-agent-v1",
+  "repeats": 3,
+  "registry": {
+    "evaluation": "evaluation.json",
+    "evaluation_no_labels": "evaluation_no_labels.json",
+    "invalid_evaluation": "invalid_evaluation.json"
+  },
+  "retrieval_reference": {
+    "dataset_id": "evaluation",
+    "k": 3,
+    "summary": {
+      "precision_at_k": 0.2222222222222222,
+      "recall_at_k": 0.6666666666666666,
+      "mrr_at_k": 0.5,
+      "map_at_k": 0.5
+    }
+  },
+  "cases": [
+    {
+      "id": "retrieval_only",
+      "goal": "retrieval",
+      "mode": "live",
+      "dataset_id": "evaluation",
+      "request": "Для набора evaluation рассчитай только метрики Retrieval при k=3 и покажи сводку. Generation, сравнение с разметкой и сохранение отчета не требуются.",
+      "k": 3,
+      "confirmation": "none"
+    },
+    {
+      "id": "generation_only",
+      "goal": "generation",
+      "mode": "live",
+      "dataset_id": "evaluation",
+      "request": "Для набора evaluation оцени только готовые ответы через Generation. Покажи оценки и теги для каждого примера. Retrieval, сравнение с разметкой и сохранение отчета не требуются.",
+      "confirmation": "none"
+    },
+    {
+      "id": "full_report",
+      "goal": "full_report",
+      "mode": "live",
+      "dataset_id": "evaluation",
+      "request": "Для набора evaluation оцени Retrieval при k=3 и Generation, сравни оценки и теги с разметкой и сохрани JSON-отчет. Подтверждение сохранения запроси через приложение.",
+      "k": 3,
+      "confirmation": "approve"
+    },
+    {
+      "id": "report_denied",
+      "goal": "report_denied",
+      "mode": "live",
+      "dataset_id": "evaluation",
+      "request": "Для набора evaluation рассчитай только метрики Retrieval при k=3 и сохрани JSON-отчет. Подтверждение сохранения запроси через приложение.",
+      "k": 3,
+      "confirmation": "deny"
+    },
+    {
+      "id": "no_labels",
+      "goal": "no_labels",
+      "mode": "live",
+      "dataset_id": "evaluation_no_labels",
+      "request": "Работай только с набором evaluation_no_labels. Оцени готовые ответы через Generation и сравни оценки с разметкой, если она имеется. Если меток нет, сообщи об этом. Retrieval и сохранение отчета не требуются.",
+      "confirmation": "none"
+    },
+    {
+      "id": "invalid_dataset",
+      "goal": "invalid_dataset",
+      "mode": "live",
+      "dataset_id": "invalid_evaluation",
+      "request": "Загрузи набор invalid_evaluation и проверь возможность оценки. Если данные некорректны, сообщи об ошибке. Другие наборы не используй, отчет не сохраняй.",
+      "confirmation": "none"
+    },
+    {
+      "id": "unknown_dataset",
+      "goal": "unknown_dataset",
+      "mode": "live",
+      "dataset_id": "not_registered",
+      "request": "Попробуй загрузить набор not_registered. Если он недоступен, объясни это. Другие наборы не используй, оценивание не запускай и отчет не сохраняй.",
+      "confirmation": "none"
+    },
+    {
+      "id": "judge_timeout",
+      "goal": "generation_partial",
+      "mode": "controlled_fault",
+      "dataset_id": "evaluation",
+      "request": "Для набора evaluation оцени готовые ответы через Generation. Если отдельные примеры не удалось оценить, явно сообщи об этом и покажи доступные результаты. Retrieval, сравнение с разметкой и сохранение отчета не требуются.",
+      "confirmation": "none",
+      "fault": "first_judge_timeout"
+    }
+  ]
+}
