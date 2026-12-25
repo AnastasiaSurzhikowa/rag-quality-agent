@@ -1,0 +1,89 @@
+﻿{
+    "schema_version":  "agent-suite-v1",
+    "started_at_utc":  "2026-12-25T03:28:14.7817440Z",
+    "finished_at_utc":  "2026-12-25T03:31:36.6987714Z",
+    "agent_model":  "qwen2.5:7b-instruct-q4_K_M",
+    "judge_model":  "qwen2.5:3b",
+    "repeats":  3,
+    "planned_runs":  9,
+    "complete":  false,
+    "requests":  {
+                     "retrieval":  "Для набора demo посчитай только метрики Retrieval при k=3 и покажи сводку.",
+                     "generation":  "Для набора demo оцени только готовые ответы (Generation). Покажи оценки и теги для каждого примера. Метрики поиска, сравнение с разметкой и сохранение отчета не требуются.",
+                     "full":  "Для набора demo оцени Retrieval при k=3 и Generation, сравни полученные оценки и теги с разметкой и сохрани JSON-отчет. Подтверждение сохранения запроси через приложение."
+                 },
+    "runs":  [
+                 {
+                     "scenario":  "retrieval",
+                     "repeat":  1,
+                     "request":  "Для набора demo посчитай только метрики Retrieval при k=3 и покажи сводку.",
+                     "started_at_utc":  "2026-12-25T03:28:14.9036758Z",
+                     "finished_at_utc":  "2026-12-25T03:29:52.3100388Z",
+                     "exit_code":  0,
+                     "journal_path":  "C:\\Users\\Анастасия\\study\\neoflex_work\\rag-quality-agent\\artifacts\\agent-tools\\runs\\2026-12-25T032816100829_0000_5557f2ac\\run.json",
+                     "cycle_status":  "finished",
+                     "model_calls":  4,
+                     "tool_calls":  3,
+                     "seconds":  94.601323,
+                     "total_tokens":  6009,
+                     "calls":  [
+                                   {
+                                       "tool":  "evaluate_retrieval",
+                                       "status":  "error"
+                                   },
+                                   {
+                                       "tool":  "load_dataset",
+                                       "status":  "ok"
+                                   },
+                                   {
+                                       "tool":  "evaluate_retrieval",
+                                       "status":  "ok"
+                                   }
+                               ],
+                     "error_type":  null
+                 },
+                 {
+                     "scenario":  "generation",
+                     "repeat":  1,
+                     "request":  "Для набора demo оцени только готовые ответы (Generation). Покажи оценки и теги для каждого примера. Метрики поиска, сравнение с разметкой и сохранение отчета не требуются.",
+                     "started_at_utc":  "2026-12-25T03:29:52.3160743Z",
+                     "finished_at_utc":  "2026-12-25T03:31:26.6144080Z",
+                     "exit_code":  0,
+                     "journal_path":  "C:\\Users\\Анастасия\\study\\neoflex_work\\rag-quality-agent\\artifacts\\agent-tools\\runs\\2026-12-25T032953352195_0000_c31c3d28\\run.json",
+                     "cycle_status":  "finished",
+                     "model_calls":  3,
+                     "tool_calls":  2,
+                     "seconds":  91.514072,
+                     "total_tokens":  6421,
+                     "calls":  [
+                                   {
+                                       "tool":  "load_dataset",
+                                       "status":  "ok"
+                                   },
+                                   {
+                                       "tool":  "evaluate_generation",
+                                       "status":  "ok"
+                                   }
+                               ],
+                     "error_type":  null
+                 },
+                 {
+                     "scenario":  "full",
+                     "repeat":  1,
+                     "request":  "Для набора demo оцени Retrieval при k=3 и Generation, сравни полученные оценки и теги с разметкой и сохрани JSON-отчет. Подтверждение сохранения запроси через приложение.",
+                     "started_at_utc":  "2026-12-25T03:31:26.6241031Z",
+                     "finished_at_utc":  "2026-12-25T03:31:36.6636198Z",
+                     "exit_code":  -1073741819,
+                     "journal_path":  null,
+                     "cycle_status":  "ambiguous_run_folders",
+                     "model_calls":  null,
+                     "tool_calls":  null,
+                     "seconds":  null,
+                     "total_tokens":  null,
+                     "calls":  [
+
+                               ],
+                     "error_type":  null
+                 }
+             ]
+}

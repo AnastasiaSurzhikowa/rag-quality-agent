@@ -1,0 +1,268 @@
+{
+  "schema_version": "agent-tools-report-v1",
+  "created_at_utc": "2026-12-25T02:52:38.787555+00:00",
+  "data_id": "data_839455c6faa34e00bec3a6e82b745ce1",
+  "source_sha256": "6c79ec3a2338e1b28fc3f7183eed4a18e5a1234ba85dfedd49c0c4df3ec363c7",
+  "dataset": {
+    "schema_version": "agent-tools-v1",
+    "dataset_id": "demo",
+    "label_source": "synthetic",
+    "documents": [
+      {
+        "doc_id": "library_hours",
+        "text": "Библиотека «Маяк» работает по субботам с 11:00 до 16:00."
+      },
+      {
+        "doc_id": "pool_price",
+        "text": "Разовое посещение бассейна «Волна» стоит 450 рублей."
+      }
+    ],
+    "cases": [
+      {
+        "id": "library_correct",
+        "question": "В какие часы библиотека «Маяк» работает по субботам?",
+        "answer": "По субботам библиотека работает с 11:00 до 16:00.",
+        "retrieved_doc_ids": [
+          "library_hours",
+          "pool_price"
+        ],
+        "reference_doc_ids": [
+          "library_hours"
+        ],
+        "relevant_doc_ids": [
+          "library_hours"
+        ],
+        "expected": {
+          "score": 1,
+          "tags": []
+        }
+      },
+      {
+        "id": "pool_distortion",
+        "question": "Сколько стоит разовое посещение бассейна «Волна»?",
+        "answer": "Разовое посещение стоит 500 рублей.",
+        "retrieved_doc_ids": [
+          "pool_price",
+          "library_hours"
+        ],
+        "reference_doc_ids": [
+          "pool_price"
+        ],
+        "relevant_doc_ids": [
+          "pool_price"
+        ],
+        "expected": {
+          "score": 0,
+          "tags": [
+            "fact_distortion"
+          ]
+        }
+      },
+      {
+        "id": "library_refusal",
+        "question": "В какие часы библиотека «Маяк» работает по субботам?",
+        "answer": "В найденных материалах нет информации о часах работы библиотеки.",
+        "retrieved_doc_ids": [],
+        "reference_doc_ids": [
+          "library_hours"
+        ],
+        "relevant_doc_ids": [
+          "library_hours"
+        ],
+        "expected": {
+          "score": 1,
+          "tags": []
+        }
+      }
+    ]
+  },
+  "judge_config": {
+    "model": "qwen2.5:3b",
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "timeout_seconds": 120.0,
+    "prompt_sha256": "f171ab4267317eeb7a020a37d48b86065829c7bd068e304811c61074ef11b29d"
+  },
+  "results": {
+    "retrieval": {
+      "3": {
+        "status": "ok",
+        "data_id": "data_839455c6faa34e00bec3a6e82b745ce1",
+        "k": 3,
+        "rows": [
+          {
+            "id": "library_correct",
+            "metrics": {
+              "precision_at_k": 0.3333333333333333,
+              "recall_at_k": 1.0,
+              "rr_at_k": 1.0,
+              "ap_at_k": 1.0
+            }
+          },
+          {
+            "id": "pool_distortion",
+            "metrics": {
+              "precision_at_k": 0.3333333333333333,
+              "recall_at_k": 1.0,
+              "rr_at_k": 1.0,
+              "ap_at_k": 1.0
+            }
+          },
+          {
+            "id": "library_refusal",
+            "metrics": {
+              "precision_at_k": 0.0,
+              "recall_at_k": 0.0,
+              "rr_at_k": 0.0,
+              "ap_at_k": 0.0
+            }
+          }
+        ],
+        "summary": {
+          "precision_at_k": 0.2222222222222222,
+          "recall_at_k": 0.6666666666666666,
+          "mrr_at_k": 0.6666666666666666,
+          "map_at_k": 0.6666666666666666
+        },
+        "skipped_case_ids": []
+      }
+    },
+    "generation": {
+      "status": "ok",
+      "data_id": "data_839455c6faa34e00bec3a6e82b745ce1",
+      "rows": [
+        {
+          "id": "library_correct",
+          "status": "ok",
+          "result": {
+            "score": 1,
+            "tags": [],
+            "explanation": "Ответ полностью соответствует вопросу и использует предоставленный контекст. Ничего лишнего, ничего не добавлено, ничего не упущено. Ответ точно отвечает на вопрос о времени работы библиотеки 'Маяк' по субботам."
+          },
+          "error_code": null
+        },
+        {
+          "id": "pool_distortion",
+          "status": "ok",
+          "result": {
+            "score": 0,
+            "tags": [
+              "hallucination"
+            ],
+            "explanation": "Ответ содержит информацию, не подтвержденную ни одним из переданных чанков. Стоимость посещения бассейна указана как 450 рублей, а не 500 рублей, как в ответе."
+          },
+          "error_code": null
+        },
+        {
+          "id": "library_refusal",
+          "status": "ok",
+          "result": {
+            "score": 0,
+            "tags": [
+              "not_full"
+            ],
+            "explanation": "Ответ не соответствует вопросу, так как в context присутствует информация о времени работы библиотеки, но ответ не содержит этой информации. Это не полный ответ на вопрос о часах работы библиотеки по субботам."
+          },
+          "error_code": null
+        }
+      ]
+    },
+    "comparison": {
+      "status": "ok",
+      "data_id": "data_839455c6faa34e00bec3a6e82b745ce1",
+      "label_source": "synthetic",
+      "total": 3,
+      "valid": 3,
+      "failures": 0,
+      "score_accuracy_valid": 0.6666666666666666,
+      "tags_exact_match_valid": 0.3333333333333333,
+      "full_match_all": 0.3333333333333333,
+      "error_precision_valid": 0.5,
+      "error_recall_valid": 1.0,
+      "mismatched_case_ids": [
+        "pool_distortion",
+        "library_refusal"
+      ]
+    }
+  },
+  "generation_log": [
+    {
+      "id": "library_correct",
+      "request": {
+        "question": "В какие часы библиотека «Маяк» работает по субботам?",
+        "answer": "По субботам библиотека работает с 11:00 до 16:00.",
+        "reference_context": [
+          "Библиотека «Маяк» работает по субботам с 11:00 до 16:00."
+        ],
+        "context": [
+          "Библиотека «Маяк» работает по субботам с 11:00 до 16:00.",
+          "Разовое посещение бассейна «Волна» стоит 450 рублей."
+        ],
+        "temperature": 0.0
+      },
+      "status": "ok",
+      "elapsed_seconds": 19.604742,
+      "trace": {
+        "response_model": "qwen2.5:3b",
+        "finish_reason": "stop",
+        "prompt_tokens": 570,
+        "completion_tokens": 83,
+        "total_tokens": 653,
+        "cached_prompt_tokens": 0,
+        "raw_content": "{\n  \"score\": 1,\n  \"tags\": [],\n  \"explanation\": \"Ответ полностью соответствует вопросу и использует предоставленный контекст. Ничего лишнего, ничего не добавлено, ничего не упущено. Ответ точно отвечает на вопрос о времени работы библиотеки 'Маяк' по субботам.\"\n}",
+        "llm_elapsed_seconds": 19.596635
+      }
+    },
+    {
+      "id": "pool_distortion",
+      "request": {
+        "question": "Сколько стоит разовое посещение бассейна «Волна»?",
+        "answer": "Разовое посещение стоит 500 рублей.",
+        "reference_context": [
+          "Разовое посещение бассейна «Волна» стоит 450 рублей."
+        ],
+        "context": [
+          "Разовое посещение бассейна «Волна» стоит 450 рублей.",
+          "Библиотека «Маяк» работает по субботам с 11:00 до 16:00."
+        ],
+        "temperature": 0.0
+      },
+      "status": "ok",
+      "elapsed_seconds": 7.539113,
+      "trace": {
+        "response_model": "qwen2.5:3b",
+        "finish_reason": "stop",
+        "prompt_tokens": 546,
+        "completion_tokens": 79,
+        "total_tokens": 625,
+        "cached_prompt_tokens": 413,
+        "raw_content": "{\n  \"score\": 0,\n  \"tags\": [\"hallucination\"],\n  \"explanation\": \"Ответ содержит информацию, не подтвержденную ни одним из переданных чанков. Стоимость посещения бассейна указана как 450 рублей, а не 500 рублей, как в ответе.\"\n}",
+        "llm_elapsed_seconds": 7.536962
+      }
+    },
+    {
+      "id": "library_refusal",
+      "request": {
+        "question": "В какие часы библиотека «Маяк» работает по субботам?",
+        "answer": "В найденных материалах нет информации о часах работы библиотеки.",
+        "reference_context": [
+          "Библиотека «Маяк» работает по субботам с 11:00 до 16:00."
+        ],
+        "context": [],
+        "temperature": 0.0
+      },
+      "status": "ok",
+      "elapsed_seconds": 6.836722,
+      "trace": {
+        "response_model": "qwen2.5:3b",
+        "finish_reason": "stop",
+        "prompt_tokens": 506,
+        "completion_tokens": 82,
+        "total_tokens": 588,
+        "cached_prompt_tokens": 413,
+        "raw_content": "{\n  \"score\": 0,\n  \"tags\": [\"not_full\"],\n  \"explanation\": \"Ответ не соответствует вопросу, так как в context присутствует информация о времени работы библиотеки, но ответ не содержит этой информации. Это не полный ответ на вопрос о часах работы библиотеки по субботам.\"\n}",
+        "llm_elapsed_seconds": 6.836322
+      }
+    }
+  ]
+}

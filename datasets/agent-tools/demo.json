@@ -1,0 +1,73 @@
+{
+  "schema_version": "agent-tools-v1",
+  "dataset_id": "demo",
+  "label_source": "synthetic",
+  "documents": [
+    {
+      "doc_id": "library_hours",
+      "text": "Библиотека «Маяк» работает по субботам с 11:00 до 16:00."
+    },
+    {
+      "doc_id": "pool_price",
+      "text": "Разовое посещение бассейна «Волна» стоит 450 рублей."
+    }
+  ],
+  "cases": [
+    {
+      "id": "library_correct",
+      "question": "В какие часы библиотека «Маяк» работает по субботам?",
+      "answer": "По субботам библиотека работает с 11:00 до 16:00.",
+      "retrieved_doc_ids": [
+        "library_hours",
+        "pool_price"
+      ],
+      "reference_doc_ids": [
+        "library_hours"
+      ],
+      "relevant_doc_ids": [
+        "library_hours"
+      ],
+      "expected": {
+        "score": 1,
+        "tags": []
+      }
+    },
+    {
+      "id": "pool_distortion",
+      "question": "Сколько стоит разовое посещение бассейна «Волна»?",
+      "answer": "Разовое посещение стоит 500 рублей.",
+      "retrieved_doc_ids": [
+        "pool_price",
+        "library_hours"
+      ],
+      "reference_doc_ids": [
+        "pool_price"
+      ],
+      "relevant_doc_ids": [
+        "pool_price"
+      ],
+      "expected": {
+        "score": 0,
+        "tags": [
+          "fact_distortion"
+        ]
+      }
+    },
+    {
+      "id": "library_refusal",
+      "question": "В какие часы библиотека «Маяк» работает по субботам?",
+      "answer": "В найденных материалах нет информации о часах работы библиотеки.",
+      "retrieved_doc_ids": [],
+      "reference_doc_ids": [
+        "library_hours"
+      ],
+      "relevant_doc_ids": [
+        "library_hours"
+      ],
+      "expected": {
+        "score": 1,
+        "tags": []
+      }
+    }
+  ]
+}
